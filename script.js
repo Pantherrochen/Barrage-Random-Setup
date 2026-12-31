@@ -93,8 +93,10 @@ let players = 4;
 // player buttons
 $all('.player-btn').forEach(btn=>{
   btn.addEventListener('click',()=>{
-    $all('.player-btn').forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');
+    $all('.player-btn').forEach(b=>{
+      b.classList.toggle('active', b === btn);
+      b.setAttribute('aria-pressed', String(b === btn));
+    });
     players = parseInt(btn.dataset.players,10);
   });
 });
@@ -200,6 +202,10 @@ function generateAll(){
   renderExpansionTiles('#externalWorksList', externalWorks, 'assets/images/externalworks', 'assets/images/officers/placeholder_officer.png');
   renderExpansionTiles('#privateBuildingsList', privateBuildings, 'assets/images/privatbuildings', 'assets/images/officers/placeholder_officer.png', ruleImagePaths.privateBuildings, 'Private Buildings Rules');
   $('#leeghwaterExpansion').classList.toggle('hidden', !expansionEnabled);
+
+  // reveal the results after the first draw
+  document.body.classList.remove('no-setup');
+  $('#exportBtn').disabled = false;
 
   // store last generated for export
   window.lastSetup = {players, bonus, adv, obj, startingDams, head, nContracts, packs, expansionEnabled, externalWorks, privateBuildings};
@@ -400,9 +406,13 @@ async function saveSetupAsJpg(){
   }
 
   const canvas = await window.html2canvas(target, {
-    backgroundColor: '#f7f8fb',
+    backgroundColor: '#ebe9e8',
     scale: 2,
-    useCORS: true
+    useCORS: true,
+    // always use the desktop layout, also when saving on a phone
+    windowWidth: 1100,
+    // frame the exported picture like a rulebook page
+    onclone: doc=>doc.querySelector('#results').classList.add('exporting')
   });
 
   canvas.toBlob(blob=>{
@@ -594,81 +604,78 @@ function renderPacks(packs){
     const div = document.createElement('div');
     div.className = 'pack';
 
-    const visuals = document.createElement('div');
-    visuals.className = 'pack-visuals';
-
-    const miniImages = document.createElement('div');
-    miniImages.className = 'pack-mini-images';
+    const head = document.createElement('div');
+    head.className = 'pack-head';
 
     const nationImg = document.createElement('img');
-    nationImg.alt = p.nation;
+    nationImg.className = 'pack-flag';
+    nationImg.alt = '';
     setImageWithFallback(nationImg, 'assets/images/officers/nations', getFlagFilename(p.nation), 'assets/images/officers/placeholder_nation.png');
+
+    const nationName = document.createElement('h3');
+    nationName.textContent = p.nation;
+
+    head.appendChild(nationImg);
+    head.appendChild(nationName);
+
+    const nationboardImg = document.createElement('img');
+    nationboardImg.className = 'pack-nationboard';
+    nationboardImg.alt = `${p.nation} nationboard`;
+    setImageWithFallback(nationboardImg, getNationboardDirectory(), getNationboardFilename(p.nation), 'assets/images/officers/placeholder_nation.png');
+
+    const boardBtn = document.createElement('button');
+    boardBtn.type = 'button';
+    boardBtn.className = 'pack-board-btn';
+    boardBtn.setAttribute('aria-label', `Enlarge ${p.nation} nationboard`);
+    boardBtn.addEventListener('click', ()=>openImageModal(nationboardImg.src, nationboardImg.alt));
+
+    const enlargeHint = document.createElement('span');
+    enlargeHint.className = 'pack-enlarge-hint';
+    enlargeHint.textContent = 'Click to enlarge';
+
+    boardBtn.appendChild(nationboardImg);
+    boardBtn.appendChild(enlargeHint);
 
     const officerImg = document.createElement('img');
     officerImg.alt = p.officer;
     setImageWithFallback(officerImg, 'assets/images/officers/officers', getOfficerFilename(p.officer), 'assets/images/officers/placeholder_officer.png');
     const officerRulesImage = getOfficerRulesImage(p.officer);
-    if(officerRulesImage){
-      const officerTrigger = createRulesTrigger(officerImg, officerRulesImage, `${p.officer} Officer Rules`);
-      miniImages.appendChild(officerTrigger);
-    }else{
-      miniImages.appendChild(officerImg);
-    }
+    const officerVisual = officerRulesImage
+      ? createRulesTrigger(officerImg, officerRulesImage, `${p.officer} Officer Rules`)
+      : officerImg;
 
     const startContractImg = document.createElement('img');
     startContractImg.alt = p.startContract;
     setImageWithFallback(startContractImg, 'assets/images/officers/startcontract', getStartContractFilename(p.startContract), 'assets/images/officers/placeholder_officer.png');
 
-    miniImages.appendChild(nationImg);
-    miniImages.appendChild(startContractImg);
+    const tiles = document.createElement('div');
+    tiles.className = 'pack-tiles';
+    tiles.appendChild(createPackTile('Officer', p.officer, officerVisual));
+    tiles.appendChild(createPackTile('Starting contract', '', startContractImg));
 
-    const nationboardImg = document.createElement('img');
-    nationboardImg.className = 'pack-nationboard';
-    nationboardImg.alt = `${p.nation} nationboard`;
-    nationboardImg.loading = 'lazy';
-    nationboardImg.decoding = 'async';
-    nationboardImg.style.cursor = 'zoom-in';
-    nationboardImg.addEventListener('click', ()=>openImageModal(nationboardImg.src, nationboardImg.alt));
-    setImageWithFallback(nationboardImg, getNationboardDirectory(), getNationboardFilename(p.nation), 'assets/images/officers/placeholder_nation.png');
-
-    const enlargeBtn = document.createElement('button');
-    enlargeBtn.type = 'button';
-    enlargeBtn.className = 'pack-enlarge-btn';
-    enlargeBtn.textContent = 'Click to enlarge';
-    enlargeBtn.addEventListener('click', event=>{
-      event.stopPropagation();
-      openImageModal(nationboardImg.src, nationboardImg.alt);
-    });
-
-    visuals.appendChild(miniImages);
-    visuals.appendChild(nationboardImg);
-
-    const info = document.createElement('div');
-    info.className = 'pack-info';
-
-    const nationboardWrap = document.createElement('div');
-    nationboardWrap.className = 'pack-nationboard-wrap';
-    nationboardWrap.appendChild(nationboardImg);
-
-    const buttonWrap = document.createElement('div');
-    buttonWrap.className = 'pack-button-wrap';
-    buttonWrap.appendChild(enlargeBtn);
-
-    const details = document.createElement('div');
-    details.className = 'pack-details';
-    details.innerHTML = `
-      <div><strong>Nation:</strong> ${p.nation}</div>
-      <div><strong>Officer:</strong> ${p.officer}</div>
-    `;
-
-    info.appendChild(nationboardWrap);
-    info.appendChild(buttonWrap);
-    info.appendChild(details);
-
-    div.appendChild(visuals);
-    div.appendChild(info);
+    div.appendChild(head);
+    div.appendChild(boardBtn);
+    div.appendChild(tiles);
     container.appendChild(div);
   });
+}
+
+function createPackTile(label, value, visual){
+  const tile = document.createElement('div');
+  tile.className = 'pack-tile';
+
+  const caption = document.createElement('p');
+  caption.className = 'pack-caption';
+  caption.textContent = label;
+  if(value){
+    const strong = document.createElement('strong');
+    strong.textContent = value;
+    caption.appendChild(strong);
+  }
+
+  tile.appendChild(caption);
+  tile.appendChild(visual);
+  return tile;
 }
 
 function getOfficerRulesImage(officerName){
