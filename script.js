@@ -37,8 +37,6 @@ const data = {
 };
 
 const ruleImagePaths = {
-  objectiveTiles: 'assets/images/rules/objectivetiles.png',
-  privateBuildings: 'assets/images/rules/Private Buildings.png',
   officersCoreGame: 'assets/images/rules/XOs Core Game.png',
   officersExpansion: 'assets/images/rules/XOs Expansion.png'
 };
@@ -46,16 +44,13 @@ const ruleImagePaths = {
 // Single rulebook passages, cut from the core game and Leeghwater rulebooks
 const ruleExcerptDirectory = 'assets/images/rules/excerpts';
 
-const bonusTileRules = {
-  'Bonus A': { file: 'bonus-technology.webp' },
-  'Bonus B': { file: 'bonus-contract.webp' },
-  'Bonus C': { file: 'bonus-base.webp' },
-  'Bonus D': { file: 'bonus-elevation.webp' },
-  'Bonus E': { file: 'bonus-powerhouse.webp' },
-  'Bonus F': { file: 'bonus-conduit.webp' },
-  // The Leeghwater rulebook has no entry for its two bonus tiles
-  'Bonus G': { file: 'bonus-general.webp', note: 'The rulebook has no separate entry for this expansion tile. Going by its symbols: score 5 Victory Points for each External Work you have fulfilled.' },
-  'Bonus H': { file: 'bonus-general.webp', note: 'The rulebook has no separate entry for this expansion tile. Going by its symbols: score 4 Victory Points for each Building you have built.' }
+const objectiveRules = {
+  'Objective 1': { file: 'objective-1.webp' },
+  'Objective 2': { file: 'objective-2.webp' },
+  'Objective 3': { file: 'objective-3.webp' },
+  'Objective 4': { file: 'objective-4.webp' },
+  'Objective 5': { file: 'objective-5.webp' },
+  'Objective 6': { file: 'objective-6.webp' }
 };
 
 const advTechRules = {
@@ -138,15 +133,18 @@ function syncToggleText(){
   const leeghwaterChecked = $('#leeghwaterToggle').checked;
   const additionalChecked = $('#additionalNationsToggle').checked;
   const options = $('#leeghwaterOptions');
+  const title = $('#leeghwaterOptionsTitle');
   const text = $('#leeghwaterOptionsText');
 
   if(leeghwaterChecked){
+    title.textContent = 'Leeghwater Options';
     text.textContent = 'Adds Netherlands, the expanded officer pool, two bonus tiles, the private building tech tile, external works and private buildings.';
     options.classList.remove('hidden');
     return;
   }
 
   if(additionalChecked){
+    title.textContent = 'Base Game Plus';
     text.textContent = 'Adds Netherlands, Simone Luciani and Tommaso Battista.';
     options.classList.remove('hidden');
     return;
@@ -228,7 +226,7 @@ function generateAll(){
   renderNationalContractTiles('#nationalContracts', nContracts);
   renderPacks(packs);
   renderExpansionTiles('#externalWorksList', externalWorks, 'assets/images/externalworks', 'assets/images/officers/placeholder_officer.png');
-  renderExpansionTiles('#privateBuildingsList', privateBuildings, 'assets/images/privatbuildings', 'assets/images/officers/placeholder_officer.png', ruleImagePaths.privateBuildings, 'Private Buildings Rules');
+  renderExpansionTiles('#privateBuildingsList', privateBuildings, 'assets/images/privatbuildings', 'assets/images/officers/placeholder_officer.png', item=>({ file: `building-${item.filename.replace('.jpg', '.webp')}` }));
   $('#leeghwaterExpansion').classList.toggle('hidden', !expansionEnabled);
 
   // reveal the results after the first draw
@@ -266,7 +264,7 @@ function renderBonusTiles(selector, items){
     setImageWithFallback(img, 'assets/images/bonustiles', getBonusTileFilename(item.label), 'assets/images/officers/placeholder_officer.png');
 
     li.appendChild(numeral);
-    li.appendChild(createExcerptTrigger(img, bonusTileRules[item.label], 'Bonus Tile'));
+    li.appendChild(img);
     el.appendChild(li);
   });
 }
@@ -296,7 +294,7 @@ function renderObjectiveTile(selector, objective){
   img.className = 'objective-tile-image';
   img.alt = objective;
   setImageWithFallback(img, 'assets/images/objectivetiles', getObjectiveTileFilename(objective), 'assets/images/officers/placeholder_officer.png');
-  const objectiveTrigger = createRulesTrigger(img, ruleImagePaths.objectiveTiles, 'Objective Tiles Rules');
+  const objectiveTrigger = createExcerptTrigger(img, objectiveRules[objective], 'Objective Tile');
 
   el.appendChild(objectiveTrigger);
 }
@@ -385,7 +383,7 @@ function renderNationalContractTiles(selector, items){
   });
 }
 
-function renderExpansionTiles(selector, items, directory, fallbackPath, rulesImagePath, rulesTitle){
+function renderExpansionTiles(selector, items, directory, fallbackPath, getExcerpt){
   const el = $(selector);
   el.innerHTML = '';
 
@@ -398,9 +396,8 @@ function renderExpansionTiles(selector, items, directory, fallbackPath, rulesIma
     img.alt = item.label;
     setImageWithFallback(img, directory, item.filename, fallbackPath);
 
-    if(rulesImagePath){
-      const trigger = createRulesTrigger(img, rulesImagePath, rulesTitle || `${item.label} Rules`);
-      li.appendChild(trigger);
+    if(getExcerpt){
+      li.appendChild(createExcerptTrigger(img, getExcerpt(item), item.label));
     }else{
       li.appendChild(img);
     }
@@ -591,7 +588,6 @@ function ensureImageModal(){
       <button type="button" class="image-modal-close" aria-label="Close enlarged image">×</button>
       <div class="image-modal-scroll" tabindex="0">
         <img class="image-modal-image" alt="Enlarged nationboard" />
-        <p class="image-modal-note"></p>
       </div>
     </div>
   `;
@@ -612,7 +608,6 @@ function openImageModal(src, alt, excerpt){
   const modal = ensureImageModal();
   // excerpts are shown at reading size and scroll, full pages are fitted to the screen
   modal.classList.toggle('is-excerpt', Boolean(excerpt));
-  modal.querySelector('.image-modal-note').textContent = (excerpt && excerpt.note) || '';
   const image = modal.querySelector('.image-modal-image');
   image.src = src;
   image.alt = alt;

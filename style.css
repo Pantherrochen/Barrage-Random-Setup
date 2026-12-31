@@ -174,8 +174,6 @@ footer small{font-size:15px}
 .image-modal-image{max-height:84vh}
 .is-excerpt .image-modal-scroll{max-height:84vh;overflow-y:auto}
 .is-excerpt .image-modal-image{width:560px;max-height:none}
-.image-modal-note{max-width:560px;padding:14px 12px 6px;font-size:19px}
-.image-modal-note:empty{display:none}
 .image-modal-close{
   position:absolute;top:-16px;right:-12px;width:44px;height:44px;padding:0;border-radius:50%;
   border:2px solid var(--gold);background:var(--metal);color:#f3dfb9;font:26px/1 Arial,sans-serif;
@@ -209,7 +207,6 @@ body.modal-open{overflow:hidden}
   .card{padding:10px 6px}
   .card h3{font-size:17px;margin-bottom:10px}
   #bonusList{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-  #bonusList .rules-plus-badge{right:-5px;bottom:-9px;width:22px;height:22px;font-size:17px;line-height:18px}
   #advTechList,#nationalContracts,.expansion-tile-list{gap:10px}
   .results-row-three{gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr)}
   .results-row-three .card{padding:10px 4px}
