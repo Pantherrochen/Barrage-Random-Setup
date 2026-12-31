@@ -43,6 +43,38 @@ const ruleImagePaths = {
   officersExpansion: 'assets/images/rules/XOs Expansion.png'
 };
 
+// Single rulebook passages, cut from the core game and Leeghwater rulebooks
+const ruleExcerptDirectory = 'assets/images/rules/excerpts';
+
+const bonusTileRules = {
+  'Bonus A': { file: 'bonus-technology.webp' },
+  'Bonus B': { file: 'bonus-contract.webp' },
+  'Bonus C': { file: 'bonus-base.webp' },
+  'Bonus D': { file: 'bonus-elevation.webp' },
+  'Bonus E': { file: 'bonus-powerhouse.webp' },
+  'Bonus F': { file: 'bonus-conduit.webp' },
+  // The Leeghwater rulebook has no entry for its two bonus tiles
+  'Bonus G': { file: 'bonus-general.webp', note: 'The rulebook has no separate entry for this expansion tile. Going by its symbols: score 5 Victory Points for each External Work you have fulfilled.' },
+  'Bonus H': { file: 'bonus-general.webp', note: 'The rulebook has no separate entry for this expansion tile. Going by its symbols: score 4 Victory Points for each Building you have built.' }
+};
+
+const advTechRules = {
+  'Base I': { file: 'tech-base.webp' },
+  'Elevation I': { file: 'tech-elevation.webp' },
+  'Conduit I': { file: 'tech-conduit.webp' },
+  'Powerhouse I': { file: 'tech-powerhouse.webp' },
+  'Wildcard I': { file: 'tech-wildcard.webp' },
+  'Private Building 1': { file: 'tech-privatebuilding.webp' }
+};
+
+const nationRules = {
+  'France': { file: 'nation-france.webp' },
+  'Germany': { file: 'nation-germany.webp' },
+  'Italy': { file: 'nation-italy.webp' },
+  'Netherlands': { file: 'nation-netherlands.webp' },
+  'USA': { file: 'nation-usa.webp' }
+};
+
 const officersCoreGame = new Set([
   'Anton Krylov',
   'Graziano Del Monte',
@@ -101,7 +133,7 @@ $all('.player-btn').forEach(btn=>{
   });
 });
 
-// leeghwater toggle
+// game version: base game, additional nations or Leeghwater
 function syncToggleText(){
   const leeghwaterChecked = $('#leeghwaterToggle').checked;
   const additionalChecked = $('#additionalNationsToggle').checked;
@@ -123,13 +155,9 @@ function syncToggleText(){
   options.classList.add('hidden');
 }
 
-$('#leeghwaterToggle').addEventListener('change', e=>{
-  syncToggleText();
-});
-
-$('#additionalNationsToggle').addEventListener('change', ()=>{
-  syncToggleText();
-});
+$all('input[name="edition"]').forEach(input=>input.addEventListener('change', syncToggleText));
+// the browser may restore an earlier choice on reload
+syncToggleText();
 
 $('#randomBtn').addEventListener('click', generateAll);
 $('#exportBtn').addEventListener('click', saveSetupAsJpg);
@@ -238,7 +266,7 @@ function renderBonusTiles(selector, items){
     setImageWithFallback(img, 'assets/images/bonustiles', getBonusTileFilename(item.label), 'assets/images/officers/placeholder_officer.png');
 
     li.appendChild(numeral);
-    li.appendChild(img);
+    li.appendChild(createExcerptTrigger(img, bonusTileRules[item.label], 'Bonus Tile'));
     el.appendChild(li);
   });
 }
@@ -255,7 +283,7 @@ function renderAdvTechTiles(selector, items){
     img.alt = item.label;
     setImageWithFallback(img, 'assets/images/advancedtechnologytiles', getAdvTechTileFilename(item.label), 'assets/images/officers/placeholder_officer.png');
 
-    li.appendChild(img);
+    li.appendChild(createExcerptTrigger(img, advTechRules[item.label], `${item.label} Advanced Technology Tile`));
     el.appendChild(li);
   });
 }
@@ -561,7 +589,10 @@ function ensureImageModal(){
     <div class="image-modal-backdrop"></div>
     <div class="image-modal-content">
       <button type="button" class="image-modal-close" aria-label="Close enlarged image">×</button>
-      <img class="image-modal-image" alt="Enlarged nationboard" />
+      <div class="image-modal-scroll" tabindex="0">
+        <img class="image-modal-image" alt="Enlarged nationboard" />
+        <p class="image-modal-note"></p>
+      </div>
     </div>
   `;
 
@@ -577,13 +608,17 @@ function ensureImageModal(){
   return modal;
 }
 
-function openImageModal(src, alt){
+function openImageModal(src, alt, excerpt){
   const modal = ensureImageModal();
+  // excerpts are shown at reading size and scroll, full pages are fitted to the screen
+  modal.classList.toggle('is-excerpt', Boolean(excerpt));
+  modal.querySelector('.image-modal-note').textContent = (excerpt && excerpt.note) || '';
   const image = modal.querySelector('.image-modal-image');
   image.src = src;
   image.alt = alt;
   modal.classList.remove('hidden');
   document.body.classList.add('modal-open');
+  modal.querySelector('.image-modal-scroll').scrollTop = 0;
 }
 
 function closeImageModal(){
@@ -617,6 +652,12 @@ function renderPacks(packs){
 
     head.appendChild(nationImg);
     head.appendChild(nationName);
+
+    const abilityLabel = document.createElement('span');
+    abilityLabel.textContent = 'Special ability';
+    const abilityTrigger = createExcerptTrigger(abilityLabel, nationRules[p.nation], `${p.nation} special ability`);
+    abilityTrigger.classList.add('pack-ability');
+    head.appendChild(abilityTrigger);
 
     const nationboardImg = document.createElement('img');
     nationboardImg.className = 'pack-nationboard';
@@ -690,13 +731,17 @@ function getOfficerRulesImage(officerName){
   return null;
 }
 
-function createRulesTrigger(img, imagePath, title){
+function createExcerptTrigger(content, excerpt, title){
+  return createRulesTrigger(content, `${ruleExcerptDirectory}/${excerpt.file}`, `${title} Rules`, excerpt);
+}
+
+function createRulesTrigger(content, imagePath, title, excerpt){
   const trigger = document.createElement('button');
   trigger.type = 'button';
   trigger.className = 'rules-trigger';
   trigger.setAttribute('aria-label', `Open rules: ${title}`);
   trigger.title = 'Click to view rules';
-  trigger.appendChild(img);
+  trigger.appendChild(content);
 
   const badge = document.createElement('span');
   badge.className = 'rules-plus-badge';
@@ -705,7 +750,7 @@ function createRulesTrigger(img, imagePath, title){
   trigger.appendChild(badge);
 
   trigger.addEventListener('click', ()=>{
-    openImageModal(imagePath, title);
+    openImageModal(imagePath, title, excerpt);
   });
 
   return trigger;

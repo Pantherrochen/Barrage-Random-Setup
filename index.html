@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Barrage Random Setup</title>
-  <link rel="stylesheet" href="style.css?v=21" />
+  <link rel="stylesheet" href="style.css?v=22" />
 </head>
 <body class="no-setup">
   <main class="container">
@@ -38,15 +38,18 @@
         </div>
       </div>
 
-      <div class="toggles">
+      <div class="toggles" role="radiogroup" aria-label="Game version">
         <label class="toggle">
-          <input type="checkbox" id="leeghwaterToggle" />
-          <span>The Leeghwater Project</span>
+          <input type="radio" name="edition" id="baseGameToggle" checked />
+          <span>Barrage Base Game</span>
         </label>
-
         <label class="toggle">
-          <input type="checkbox" id="additionalNationsToggle" />
+          <input type="radio" name="edition" id="additionalNationsToggle" />
           <span>Additional nations and officers</span>
+        </label>
+        <label class="toggle">
+          <input type="radio" name="edition" id="leeghwaterToggle" />
+          <span>The Leeghwater Project</span>
         </label>
       </div>
 
@@ -63,7 +66,7 @@
 
     <p class="empty-note">Choose your options, then press Random Generate to draw a setup.</p>
 
-    <p class="rules-tooltip">Hint: click any image with a + symbol to see its rules.</p>
+    <p class="rules-tooltip">Hint: click any + symbol to see its rules.</p>
 
     <section id="results">
       <h2 class="section-title"><span>Generated Setup</span></h2>
@@ -125,6 +128,6 @@
   </main>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <script src="script.js?v=12"></script>
+  <script src="script.js?v=13"></script>
 </body>
 </html>
