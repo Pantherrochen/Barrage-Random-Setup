@@ -31,34 +31,63 @@ const data = {
   nations: ["Germany","France","Italy","USA"],
   additionalNations: ["Netherlands"],
   startContracts: ["Start 1","Start 2","Start 3","Start 4"],
-  officers: ["Wilhelm Adler","Graziano Del Monte","Victor Fiesler","Jill McDowell","Solomon P Jordan","Anton Krylov","Mahiri Sekibo"],
+  officers: ["Wilhelm Adler","Graziano Del Monte","Viktor Fiesler","Jill McDowell","Solomon P. Jordan","Anton Krylov","Mahiri Sekibo"],
   additionalOfficers: ["Simone Luciani", "Tommaso Battista"],
-  leeghwaterOfficers: ["Simone Luciani", "Tommaso Battista", "Leslie Spencer", "Margot Fouche"]
+  leeghwaterOfficers: ["Simone Luciani", "Tommaso Battista", "Leslie Spencer", "Margot Fouché"]
 };
 
-const ruleImagePaths = {
-  objectiveTiles: 'assets/images/rules/objectivetiles.png',
-  privateBuildings: 'assets/images/rules/Private Buildings.png',
-  officersCoreGame: 'assets/images/rules/XOs Core Game.png',
-  officersExpansion: 'assets/images/rules/XOs Expansion.png'
+// Single rulebook passages, cut from the core game and Leeghwater rulebooks
+const ruleExcerptDirectory = 'assets/images/rules/excerpts';
+
+const objectiveRules = {
+  'Objective 1': { file: 'objective-1.webp' },
+  'Objective 2': { file: 'objective-2.webp' },
+  'Objective 3': { file: 'objective-3.webp' },
+  'Objective 4': { file: 'objective-4.webp' },
+  'Objective 5': { file: 'objective-5.webp' },
+  'Objective 6': { file: 'objective-6.webp' }
 };
 
-const officersCoreGame = new Set([
-  'Anton Krylov',
-  'Graziano Del Monte',
-  'Jill McDowell',
-  'Mahiri Sekibo',
-  'Solomon P Jordan',
-  'Victor Fiesler',
-  'Wilhelm Adler'
-]);
+const advTechRules = {
+  'Base I': { file: 'tech-base.webp' },
+  'Elevation I': { file: 'tech-elevation.webp' },
+  'Conduit I': { file: 'tech-conduit.webp' },
+  'Powerhouse I': { file: 'tech-powerhouse.webp' },
+  'Wildcard I': { file: 'tech-wildcard.webp' },
+  'Private Building 1': { file: 'tech-privatebuilding.webp' }
+};
 
-const officersExpansion = new Set([
-  'Leslie Spencer',
-  'Margot Fouche',
-  'Simone Luciani',
-  'Tommaso Battista'
-]);
+const nationRules = {
+  'France': { file: 'nation-france.webp' },
+  'Germany': { file: 'nation-germany.webp' },
+  'Italy': { file: 'nation-italy.webp' },
+  'Netherlands': { file: 'nation-netherlands.webp' },
+  'USA': { file: 'nation-usa.webp' }
+};
+
+const officerRules = {
+  'Anton Krylov': { file: 'officer-anton-krylov.webp' },
+  'Graziano Del Monte': { file: 'officer-graziano-del-monte.webp' },
+  'Jill McDowell': { file: 'officer-jill-mcdowell.webp' },
+  'Leslie Spencer': { file: 'officer-leslie-spencer.webp' },
+  'Mahiri Sekibo': { file: 'officer-mahiri-sekibo.webp' },
+  'Margot Fouché': { file: 'officer-margot-fouche.webp' },
+  'Simone Luciani': { file: 'officer-simone-luciani.webp' },
+  'Solomon P. Jordan': { file: 'officer-solomon-p-jordan.webp' },
+  'Tommaso Battista': { file: 'officer-tommaso-battista.webp' },
+  'Viktor Fiesler': { file: 'officer-victor-fiesler.webp' },
+  'Wilhelm Adler': { file: 'officer-wilhelm-adler.webp' }
+};
+
+// Rulebook notes on copying another officer with Mahiri Sekibo's special ability
+const mahiriCopyNotes = {
+  'Anton Krylov': "you can copy another Technology tile on your Construction Wheel. To do so, you don't need to insert any tile in the Construction Wheel. You still have to insert the required amount of Machineries.",
+  'Graziano Del Monte': "your level 3 Dams can collect up to 4 Water Drops for the duration of the current turn and as long as the 4 Water Drops don't leave the Dam.",
+  'Leslie Spencer': 'You can copy the special ability without using the corresponding special Technology tile: just put the number of Machineries required by the External Work in the open segment of the Construction Wheel. Then, rotate your Wheel by one segment.',
+  'Margot Fouché': "You can copy perform the special action of a Private Building tile you have activated by placing one of your Engineers in the Bank. You don't receive any Credit from the Bank.",
+  'Simone Luciani': "If you are performing an action in the Contract Office, you'll be able to acquire new Contracts with a temporary Contract limit of 4. You'll be able to hold 4 Contracts in your personal supply until you fulfill one of them - after the fulfillment, your Contracts personal supply limit will get back to 3. If you are performing an action in the Turbine Station, you'll be able to fulfill multiple Contracts with that production action.",
+  'Tommaso Battista': 'You can use one of your Engineer as if it was the Architect.'
+};
 
 function shuffle(arr){
   const a = arr.slice();
@@ -93,26 +122,31 @@ let players = 4;
 // player buttons
 $all('.player-btn').forEach(btn=>{
   btn.addEventListener('click',()=>{
-    $all('.player-btn').forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');
+    $all('.player-btn').forEach(b=>{
+      b.classList.toggle('active', b === btn);
+      b.setAttribute('aria-pressed', String(b === btn));
+    });
     players = parseInt(btn.dataset.players,10);
   });
 });
 
-// leeghwater toggle
+// game version: base game, additional nations or Leeghwater
 function syncToggleText(){
   const leeghwaterChecked = $('#leeghwaterToggle').checked;
   const additionalChecked = $('#additionalNationsToggle').checked;
   const options = $('#leeghwaterOptions');
+  const title = $('#leeghwaterOptionsTitle');
   const text = $('#leeghwaterOptionsText');
 
   if(leeghwaterChecked){
+    title.textContent = 'Leeghwater Options';
     text.textContent = 'Adds Netherlands, the expanded officer pool, two bonus tiles, the private building tech tile, external works and private buildings.';
     options.classList.remove('hidden');
     return;
   }
 
   if(additionalChecked){
+    title.textContent = 'Base Game Plus';
     text.textContent = 'Adds Netherlands, Simone Luciani and Tommaso Battista.';
     options.classList.remove('hidden');
     return;
@@ -121,13 +155,9 @@ function syncToggleText(){
   options.classList.add('hidden');
 }
 
-$('#leeghwaterToggle').addEventListener('change', e=>{
-  syncToggleText();
-});
-
-$('#additionalNationsToggle').addEventListener('change', ()=>{
-  syncToggleText();
-});
+$all('input[name="edition"]').forEach(input=>input.addEventListener('change', syncToggleText));
+// the browser may restore an earlier choice on reload
+syncToggleText();
 
 $('#randomBtn').addEventListener('click', generateAll);
 $('#exportBtn').addEventListener('click', saveSetupAsJpg);
@@ -196,10 +226,14 @@ function generateAll(){
   renderStartingDamTiles('#startingDamsList', startingDams);
   renderHeadstreamTiles('#headstreamList', head);
   renderNationalContractTiles('#nationalContracts', nContracts);
-  renderPacks(packs);
+  renderPacks(packs, officerPool);
   renderExpansionTiles('#externalWorksList', externalWorks, 'assets/images/externalworks', 'assets/images/officers/placeholder_officer.png');
-  renderExpansionTiles('#privateBuildingsList', privateBuildings, 'assets/images/privatbuildings', 'assets/images/officers/placeholder_officer.png', ruleImagePaths.privateBuildings, 'Private Buildings Rules');
+  renderExpansionTiles('#privateBuildingsList', privateBuildings, 'assets/images/privatbuildings', 'assets/images/officers/placeholder_officer.png', item=>({ file: `building-${item.filename.replace('.jpg', '.webp')}` }));
   $('#leeghwaterExpansion').classList.toggle('hidden', !expansionEnabled);
+
+  // reveal the results after the first draw
+  document.body.classList.remove('no-setup');
+  $('#exportBtn').disabled = false;
 
   // store last generated for export
   window.lastSetup = {players, bonus, adv, obj, startingDams, head, nContracts, packs, expansionEnabled, externalWorks, privateBuildings};
@@ -249,7 +283,7 @@ function renderAdvTechTiles(selector, items){
     img.alt = item.label;
     setImageWithFallback(img, 'assets/images/advancedtechnologytiles', getAdvTechTileFilename(item.label), 'assets/images/officers/placeholder_officer.png');
 
-    li.appendChild(img);
+    li.appendChild(createExcerptTrigger(img, advTechRules[item.label], `${item.label} Advanced Technology Tile`));
     el.appendChild(li);
   });
 }
@@ -262,7 +296,7 @@ function renderObjectiveTile(selector, objective){
   img.className = 'objective-tile-image';
   img.alt = objective;
   setImageWithFallback(img, 'assets/images/objectivetiles', getObjectiveTileFilename(objective), 'assets/images/officers/placeholder_officer.png');
-  const objectiveTrigger = createRulesTrigger(img, ruleImagePaths.objectiveTiles, 'Objective Tiles Rules');
+  const objectiveTrigger = createExcerptTrigger(img, objectiveRules[objective], 'Objective Tile');
 
   el.appendChild(objectiveTrigger);
 }
@@ -351,7 +385,7 @@ function renderNationalContractTiles(selector, items){
   });
 }
 
-function renderExpansionTiles(selector, items, directory, fallbackPath, rulesImagePath, rulesTitle){
+function renderExpansionTiles(selector, items, directory, fallbackPath, getExcerpt){
   const el = $(selector);
   el.innerHTML = '';
 
@@ -364,9 +398,8 @@ function renderExpansionTiles(selector, items, directory, fallbackPath, rulesIma
     img.alt = item.label;
     setImageWithFallback(img, directory, item.filename, fallbackPath);
 
-    if(rulesImagePath){
-      const trigger = createRulesTrigger(img, rulesImagePath, rulesTitle || `${item.label} Rules`);
-      li.appendChild(trigger);
+    if(getExcerpt){
+      li.appendChild(createExcerptTrigger(img, getExcerpt(item), item.label));
     }else{
       li.appendChild(img);
     }
@@ -400,9 +433,13 @@ async function saveSetupAsJpg(){
   }
 
   const canvas = await window.html2canvas(target, {
-    backgroundColor: '#f7f8fb',
+    backgroundColor: '#ebe9e8',
     scale: 2,
-    useCORS: true
+    useCORS: true,
+    // always use the desktop layout, also when saving on a phone
+    windowWidth: 1100,
+    // frame the exported picture like a rulebook page
+    onclone: doc=>doc.querySelector('#results').classList.add('exporting')
   });
 
   canvas.toBlob(blob=>{
@@ -523,11 +560,11 @@ function getOfficerFilename(officerName){
     'Jill McDowell': 'Jill_McDowell.jpg',
     'Mahiri Sekibo': 'Mahiri_Sekibo.jpg',
     'Leslie Spencer': 'leslie_spencer.png',
-    'Margot Fouche': 'margot_fouche.png',
+    'Margot Fouché': 'margot_fouche.png',
     'Simone Luciani': 'simone_luciani.png',
-    'Solomon P Jordan': 'Solomon_P_Jordan.jpg',
+    'Solomon P. Jordan': 'Solomon_P_Jordan.jpg',
     'Tommaso Battista': 'tommaso_battista.png',
-    'Victor Fiesler': 'Victor_Fiesler.jpg',
+    'Viktor Fiesler': 'Victor_Fiesler.jpg',
     'Wilhelm Adler': 'Wilhelm_Adler.jpg'
   };
   return officerMap[officerName] || officerName;
@@ -551,7 +588,10 @@ function ensureImageModal(){
     <div class="image-modal-backdrop"></div>
     <div class="image-modal-content">
       <button type="button" class="image-modal-close" aria-label="Close enlarged image">×</button>
-      <img class="image-modal-image" alt="Enlarged nationboard" />
+      <div class="image-modal-scroll" tabindex="0">
+        <img class="image-modal-image" alt="Enlarged nationboard" />
+        <div class="image-modal-notes"></div>
+      </div>
     </div>
   `;
 
@@ -567,13 +607,23 @@ function ensureImageModal(){
   return modal;
 }
 
-function openImageModal(src, alt){
+function openImageModal(src, alt, excerpt){
   const modal = ensureImageModal();
+  // excerpts are shown at reading size and scroll, full pages are fitted to the screen
+  modal.classList.toggle('is-excerpt', Boolean(excerpt));
+  modal.querySelector('.image-modal-notes').replaceChildren(...((excerpt && excerpt.notes) || []).map(([name, text])=>{
+    const note = document.createElement('p');
+    const strong = document.createElement('strong');
+    strong.textContent = `Effect if you copy ${name}: `;
+    note.append(strong, text);
+    return note;
+  }));
   const image = modal.querySelector('.image-modal-image');
   image.src = src;
   image.alt = alt;
   modal.classList.remove('hidden');
   document.body.classList.add('modal-open');
+  modal.querySelector('.image-modal-scroll').scrollTop = 0;
 }
 
 function closeImageModal(){
@@ -586,7 +636,7 @@ function closeImageModal(){
   document.body.classList.remove('modal-open');
 }
 
-function renderPacks(packs){
+function renderPacks(packs, officerPool){
   const container = $('#playerPacks');
   container.innerHTML = '';
 
@@ -594,102 +644,105 @@ function renderPacks(packs){
     const div = document.createElement('div');
     div.className = 'pack';
 
-    const visuals = document.createElement('div');
-    visuals.className = 'pack-visuals';
-
-    const miniImages = document.createElement('div');
-    miniImages.className = 'pack-mini-images';
+    const head = document.createElement('div');
+    head.className = 'pack-head';
 
     const nationImg = document.createElement('img');
-    nationImg.alt = p.nation;
+    nationImg.className = 'pack-flag';
+    nationImg.alt = '';
     setImageWithFallback(nationImg, 'assets/images/officers/nations', getFlagFilename(p.nation), 'assets/images/officers/placeholder_nation.png');
+
+    const nationName = document.createElement('h3');
+    nationName.textContent = p.nation;
+
+    head.appendChild(nationImg);
+    head.appendChild(nationName);
+
+    const abilityLabel = document.createElement('span');
+    abilityLabel.textContent = 'Special ability';
+    const abilityTrigger = createExcerptTrigger(abilityLabel, nationRules[p.nation], `${p.nation} special ability`);
+    abilityTrigger.classList.add('pack-ability');
+    head.appendChild(abilityTrigger);
+
+    const nationboardImg = document.createElement('img');
+    nationboardImg.className = 'pack-nationboard';
+    nationboardImg.alt = `${p.nation} nationboard`;
+    setImageWithFallback(nationboardImg, getNationboardDirectory(), getNationboardFilename(p.nation), 'assets/images/officers/placeholder_nation.png');
+
+    const boardBtn = document.createElement('button');
+    boardBtn.type = 'button';
+    boardBtn.className = 'pack-board-btn';
+    boardBtn.setAttribute('aria-label', `Enlarge ${p.nation} nationboard`);
+    boardBtn.addEventListener('click', ()=>openImageModal(nationboardImg.src, nationboardImg.alt));
+
+    const enlargeHint = document.createElement('span');
+    enlargeHint.className = 'pack-enlarge-hint';
+    enlargeHint.textContent = 'Click to enlarge';
+
+    boardBtn.appendChild(nationboardImg);
+    boardBtn.appendChild(enlargeHint);
 
     const officerImg = document.createElement('img');
     officerImg.alt = p.officer;
     setImageWithFallback(officerImg, 'assets/images/officers/officers', getOfficerFilename(p.officer), 'assets/images/officers/placeholder_officer.png');
-    const officerRulesImage = getOfficerRulesImage(p.officer);
-    if(officerRulesImage){
-      const officerTrigger = createRulesTrigger(officerImg, officerRulesImage, `${p.officer} Officer Rules`);
-      miniImages.appendChild(officerTrigger);
-    }else{
-      miniImages.appendChild(officerImg);
-    }
+    const officerVisual = createExcerptTrigger(officerImg, getOfficerExcerpt(p.officer, officerPool), `${p.officer} Officer`);
 
     const startContractImg = document.createElement('img');
     startContractImg.alt = p.startContract;
     setImageWithFallback(startContractImg, 'assets/images/officers/startcontract', getStartContractFilename(p.startContract), 'assets/images/officers/placeholder_officer.png');
 
-    miniImages.appendChild(nationImg);
-    miniImages.appendChild(startContractImg);
+    const tiles = document.createElement('div');
+    tiles.className = 'pack-tiles';
+    tiles.appendChild(createPackTile('Officer', p.officer, officerVisual));
+    tiles.appendChild(createPackTile('Starting contract', '', startContractImg));
 
-    const nationboardImg = document.createElement('img');
-    nationboardImg.className = 'pack-nationboard';
-    nationboardImg.alt = `${p.nation} nationboard`;
-    nationboardImg.loading = 'lazy';
-    nationboardImg.decoding = 'async';
-    nationboardImg.style.cursor = 'zoom-in';
-    nationboardImg.addEventListener('click', ()=>openImageModal(nationboardImg.src, nationboardImg.alt));
-    setImageWithFallback(nationboardImg, getNationboardDirectory(), getNationboardFilename(p.nation), 'assets/images/officers/placeholder_nation.png');
-
-    const enlargeBtn = document.createElement('button');
-    enlargeBtn.type = 'button';
-    enlargeBtn.className = 'pack-enlarge-btn';
-    enlargeBtn.textContent = 'Click to enlarge';
-    enlargeBtn.addEventListener('click', event=>{
-      event.stopPropagation();
-      openImageModal(nationboardImg.src, nationboardImg.alt);
-    });
-
-    visuals.appendChild(miniImages);
-    visuals.appendChild(nationboardImg);
-
-    const info = document.createElement('div');
-    info.className = 'pack-info';
-
-    const nationboardWrap = document.createElement('div');
-    nationboardWrap.className = 'pack-nationboard-wrap';
-    nationboardWrap.appendChild(nationboardImg);
-
-    const buttonWrap = document.createElement('div');
-    buttonWrap.className = 'pack-button-wrap';
-    buttonWrap.appendChild(enlargeBtn);
-
-    const details = document.createElement('div');
-    details.className = 'pack-details';
-    details.innerHTML = `
-      <div><strong>Nation:</strong> ${p.nation}</div>
-      <div><strong>Officer:</strong> ${p.officer}</div>
-    `;
-
-    info.appendChild(nationboardWrap);
-    info.appendChild(buttonWrap);
-    info.appendChild(details);
-
-    div.appendChild(visuals);
-    div.appendChild(info);
+    div.appendChild(head);
+    div.appendChild(boardBtn);
+    div.appendChild(tiles);
     container.appendChild(div);
   });
 }
 
-function getOfficerRulesImage(officerName){
-  if(officersCoreGame.has(officerName)){
-    return ruleImagePaths.officersCoreGame;
+function createPackTile(label, value, visual){
+  const tile = document.createElement('div');
+  tile.className = 'pack-tile';
+
+  const caption = document.createElement('p');
+  caption.className = 'pack-caption';
+  caption.textContent = label;
+  if(value){
+    const strong = document.createElement('strong');
+    strong.textContent = value;
+    caption.appendChild(strong);
   }
 
-  if(officersExpansion.has(officerName)){
-    return ruleImagePaths.officersExpansion;
-  }
-
-  return null;
+  tile.appendChild(caption);
+  tile.appendChild(visual);
+  return tile;
 }
 
-function createRulesTrigger(img, imagePath, title){
+function getOfficerExcerpt(officer, officerPool){
+  const excerpt = officerRules[officer];
+  if(officer !== 'Mahiri Sekibo'){
+    return excerpt;
+  }
+
+  // only list officers that belong to the chosen game version
+  const notes = Object.entries(mahiriCopyNotes).filter(([name])=>officerPool.includes(name));
+  return { ...excerpt, notes };
+}
+
+function createExcerptTrigger(content, excerpt, title){
+  return createRulesTrigger(content, `${ruleExcerptDirectory}/${excerpt.file}`, `${title} Rules`, excerpt);
+}
+
+function createRulesTrigger(content, imagePath, title, excerpt){
   const trigger = document.createElement('button');
   trigger.type = 'button';
   trigger.className = 'rules-trigger';
   trigger.setAttribute('aria-label', `Open rules: ${title}`);
   trigger.title = 'Click to view rules';
-  trigger.appendChild(img);
+  trigger.appendChild(content);
 
   const badge = document.createElement('span');
   badge.className = 'rules-plus-badge';
@@ -698,7 +751,7 @@ function createRulesTrigger(img, imagePath, title){
   trigger.appendChild(badge);
 
   trigger.addEventListener('click', ()=>{
-    openImageModal(imagePath, title);
+    openImageModal(imagePath, title, excerpt);
   });
 
   return trigger;
