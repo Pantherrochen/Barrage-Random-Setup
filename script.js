@@ -4,23 +4,23 @@ const data = {
   bonusTiles: ["Bonus A","Bonus B","Bonus C","Bonus D","Bonus E","Bonus F","Bonus G","Bonus H"],
   advTech: ["Base I", "Elevation I", "Conduit I", "Powerhouse I", "Wildcard I", "Private Building 1"],
   externalWorks: [
-    { label: "External Work 1", filename: "externalworks1" },
-    { label: "External Work 2", filename: "externalworks2" },
-    { label: "External Work 3", filename: "externalworks3" },
-    { label: "External Work 4", filename: "externalworks4" },
-    { label: "External Work 5", filename: "externalworks5" }
+    { label: "External Work 1", filename: "externalworks1.png" },
+    { label: "External Work 2", filename: "externalworks2.png" },
+    { label: "External Work 3", filename: "externalworks3.png" },
+    { label: "External Work 4", filename: "externalworks4.png" },
+    { label: "External Work 5", filename: "externalworks5.png" }
   ],
   privateBuildings: [
-    { label: "Cofferdam", filename: "cofferdam" },
-    { label: "Control Station", filename: "controlstation" },
-    { label: "Customer Office", filename: "costumeroffice" },
-    { label: "Development Office", filename: "developmentoffice" },
-    { label: "Energy Relay Field", filename: "energyrelayfield" },
-    { label: "Financial Division", filename: "financialdivision" },
-    { label: "Loan Agency", filename: "loanagency" },
-    { label: "Research Lab", filename: "researchlab" },
-    { label: "Robot Factory", filename: "robotfactory" },
-    { label: "Wind Farm", filename: "windfarm" }
+    { label: "Cofferdam", filename: "cofferdam.jpg" },
+    { label: "Control Station", filename: "controlstation.jpg" },
+    { label: "Customer Office", filename: "costumeroffice.jpg" },
+    { label: "Development Office", filename: "developmentoffice.jpg" },
+    { label: "Energy Relay Field", filename: "energyrelayfield.jpg" },
+    { label: "Financial Division", filename: "financialdivision.jpg" },
+    { label: "Loan Agency", filename: "loanagency.jpg" },
+    { label: "Research Lab", filename: "researchlab.jpg" },
+    { label: "Robot Factory", filename: "robotfactory.jpg" },
+    { label: "Wind Farm", filename: "windfarm.jpg" }
   ],
   objectives: ["Objective 1","Objective 2","Objective 3","Objective 4","Objective 5","Objective 6"],
   startingDamsM: ["m1", "m2", "m3", "m4"],
@@ -166,10 +166,12 @@ function generateAll(){
   while(starts.length < 4){
     starts.push(...pickN(data.startContracts, 4 - starts.length));
   }
-  // Officers: pick 4 distinct officers from base or expanded pool
-  const officerPool = data.officers
-    .concat($('#additionalNationsToggle').checked ? data.additionalOfficers : [])
-    .concat(expansionEnabled ? data.leeghwaterOfficers.filter(officer=>!data.additionalOfficers.includes(officer)) : []);
+  // Officers: pick 4 distinct officers. Leeghwater adds all 4 new officers,
+  // the additional nations option on its own adds only 2 of them.
+  const extraOfficers = expansionEnabled
+    ? data.leeghwaterOfficers
+    : (includeAdditionalNations ? data.additionalOfficers : []);
+  const officerPool = data.officers.concat(extraOfficers);
   const officers = pickN(officerPool,4);
 
   const externalWorks = expansionEnabled ? pickN(data.externalWorks,3) : [];
@@ -301,21 +303,21 @@ function renderStartingDamTiles(selector, items){
   mImg.alt = 'Starting Dam Top';
   mImg.loading = 'lazy';
   mImg.decoding = 'async';
-  setImageWithFallback(mImg, startingDamDirectory, items.m, 'assets/images/officers/placeholder_officer.png');
+  setImageWithFallback(mImg, startingDamDirectory, `${items.m}.webp`, 'assets/images/officers/placeholder_officer.png');
 
   const hImg = document.createElement('img');
   hImg.className = 'starting-dam-tile-image';
   hImg.alt = 'Starting Dam Middle';
   hImg.loading = 'lazy';
   hImg.decoding = 'async';
-  setImageWithFallback(hImg, startingDamDirectory, items.h, 'assets/images/officers/placeholder_officer.png');
+  setImageWithFallback(hImg, startingDamDirectory, `${items.h}.webp`, 'assets/images/officers/placeholder_officer.png');
 
   const pImg = document.createElement('img');
   pImg.className = 'starting-dam-tile-image';
   pImg.alt = 'Starting Dam Bottom';
   pImg.loading = 'lazy';
   pImg.decoding = 'async';
-  setImageWithFallback(pImg, startingDamDirectory, items.p, 'assets/images/officers/placeholder_officer.png');
+  setImageWithFallback(pImg, startingDamDirectory, `${items.p}.webp`, 'assets/images/officers/placeholder_officer.png');
 
   li.appendChild(mImg);
   li.appendChild(hImg);
@@ -389,14 +391,6 @@ function roman(num){
   return result;
 }
 
-function slug(str){
-  return String(str)
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-}
-
 async function saveSetupAsJpg(){
   const target = document.querySelector('#results');
 
@@ -428,147 +422,120 @@ async function saveSetupAsJpg(){
   }, 'image/jpeg', 0.95);
 }
 
-function setImageWithFallback(img, directory, baseName, fallbackPath){
-  const candidates = [...new Set([
-    `${baseName}.webp`,
-    `${baseName}.svg`,
-    `${baseName}.jpg`,
-    `${baseName}.png`,
-    `${baseName.replace(/\s+/g, '_')}.webp`,
-    `${baseName.replace(/\s+/g, '_')}.svg`,
-    `${baseName.replace(/\s+/g, '_')}.jpg`,
-    `${baseName.replace(/\s+/g, '_')}.png`,
-    `${slug(baseName)}.webp`,
-    `${slug(baseName)}.svg`,
-    `${slug(baseName)}.jpg`,
-    `${slug(baseName)}.png`,
-    `${baseName.replace(/\s+/g, ' ')}.webp`,
-    `${baseName.replace(/\s+/g, ' ')}.svg`,
-    `${baseName.replace(/\s+/g, ' ')}.jpg`,
-    `${baseName.replace(/\s+/g, ' ')}.png`
-  ].filter(Boolean))];
-
-  let index = 0;
-  const tryNext = ()=>{
-    if(index >= candidates.length){
-      img.src = fallbackPath;
-      img.onerror = null;
-      return;
-    }
-
-    img.src = `${directory}/${encodeURIComponent(candidates[index++])}`;
+function setImageWithFallback(img, directory, filename, fallbackPath){
+  img.onerror = ()=>{
+    img.onerror = null;
+    img.src = fallbackPath;
   };
-
-  img.onerror = tryNext;
-  tryNext();
+  img.src = `${directory}/${encodeURIComponent(filename)}`;
 }
 
 function getFlagFilename(nation){
   const flagMap = {
-    'France': 'flagfrance',
-    'Germany': 'flaggermany',
-    'Italy': 'flagitaly',
-    'Netherlands': 'flagnetherlands',
-    'USA': 'flagusa'
+    'France': 'flagfrance.svg',
+    'Germany': 'flaggermany.svg',
+    'Italy': 'flagitaly.svg',
+    'Netherlands': 'flagnetherlands.png',
+    'USA': 'flagusa.svg'
   };
   return flagMap[nation] || nation;
 }
 
 function getBonusTileFilename(tileName){
   const map = {
-    'Bonus A': 'bonustile1',
-    'Bonus B': 'bonustile2',
-    'Bonus C': 'bonustile3',
-    'Bonus D': 'bonustile4',
-    'Bonus E': 'bonustile5',
-    'Bonus F': 'bonustile6',
-    'Bonus G': 'bonustile7',
-    'Bonus H': 'bonustile8'
+    'Bonus A': 'bonustile1.jpg',
+    'Bonus B': 'bonustile2.jpg',
+    'Bonus C': 'bonustile3.jpg',
+    'Bonus D': 'bonustile4.jpg',
+    'Bonus E': 'bonustile5.jpg',
+    'Bonus F': 'bonustile6.jpg',
+    'Bonus G': 'bonustile7.jpg',
+    'Bonus H': 'bonustile8.jpg'
   };
   return map[tileName] || `bonustile${tileName}`;
 }
 
 function getAdvTechTileFilename(tileName){
   const map = {
-    'Base I': 'base1',
-    'Elevation I': 'elevation1',
-    'Conduit I': 'conduit1',
-    'Powerhouse I': 'powerhouse1',
-    'Wildcard I': 'wildcard1',
-    'Private Building 1': 'privatebuilding1'
+    'Base I': 'base1.jpg',
+    'Elevation I': 'elevation1.jpg',
+    'Conduit I': 'conduit1.jpg',
+    'Powerhouse I': 'powerhouse1.jpg',
+    'Wildcard I': 'wildcard1.jpg',
+    'Private Building 1': 'privatebuilding1.jpg'
   };
   return map[tileName] || `tile${tileName}`;
 }
 
 function getHeadstreamTileFilename(tileName){
   const map = {
-    'Headstream A': 'headstream1',
-    'Headstream B': 'headstream2',
-    'Headstream C': 'headstream3',
-    'Headstream D': 'headstream4',
-    'Headstream E': 'headstream5',
-    'Headstream F': 'headstream6',
-    'Headstream G': 'headstream7',
-    'Headstream H': 'headstream8'
+    'Headstream A': 'headstream1.png',
+    'Headstream B': 'headstream2.png',
+    'Headstream C': 'headstream3.png',
+    'Headstream D': 'headstream4.png',
+    'Headstream E': 'headstream5.png',
+    'Headstream F': 'headstream6.png',
+    'Headstream G': 'headstream7.png',
+    'Headstream H': 'headstream8.png'
   };
   return map[tileName] || `headstream${tileName}`;
 }
 
 function getNationalContractFilename(tileName){
   const map = {
-    'Contract 1': 'nationalcontract1',
-    'Contract 2': 'nationalcontract2',
-    'Contract 3': 'nationalcontract3',
-    'Contract 4': 'nationalcontract4',
-    'Contract 5': 'nationalcontract5',
-    'Contract 6': 'nationalcontract6'
+    'Contract 1': 'nationalcontract1.png',
+    'Contract 2': 'nationalcontract2.png',
+    'Contract 3': 'nationalcontract3.png',
+    'Contract 4': 'nationalcontract4.png',
+    'Contract 5': 'nationalcontract5.png',
+    'Contract 6': 'nationalcontract6.png'
   };
   return map[tileName] || `nationalcontract${tileName}`;
 }
 
 function getObjectiveTileFilename(tileName){
   const map = {
-    'Objective 1': 'objective1',
-    'Objective 2': 'objective2',
-    'Objective 3': 'objective3',
-    'Objective 4': 'objective4',
-    'Objective 5': 'objective5',
-    'Objective 6': 'objective6'
+    'Objective 1': 'objective1.jpg',
+    'Objective 2': 'objective2.jpg',
+    'Objective 3': 'objective3.jpg',
+    'Objective 4': 'objective4.jpg',
+    'Objective 5': 'objective5.jpg',
+    'Objective 6': 'objective6.jpg'
   };
   return map[tileName] || `objective${tileName}`;
 }
 
 function getNationboardFilename(nation){
   const nationboardMap = {
-    'France': 'france',
-    'Germany': 'germany',
-    'Italy': 'italy',
-    'Netherlands': 'netherlands',
-    'USA': 'usa'
+    'France': 'france.webp',
+    'Germany': 'germany.webp',
+    'Italy': 'italy.webp',
+    'Netherlands': 'netherlands.webp',
+    'USA': 'usa.webp'
   };
   return nationboardMap[nation] || nation;
 }
 
 function getOfficerFilename(officerName){
   const officerMap = {
-    'Anton Krylov': 'Anton_Krylov',
-    'Graziano Del Monte': 'Graziano_Del_Monte',
-    'Jill McDowell': 'Jill_McDowell',
-    'Mahiri Sekibo': 'Mahiri_Sekibo',
-    'Leslie Spencer': 'leslie_spencer',
-    'Margot Fouche': 'margot_fouche',
-    'Simone Luciani': 'simone_luciani',
-    'Solomon P Jordan': 'Solomon_P_Jordan',
-    'Tommaso Battista': 'tommaso_battista',
-    'Victor Fiesler': 'Victor_Fiesler',
-    'Wilhelm Adler': 'Wilhelm_Adler'
+    'Anton Krylov': 'Anton_Krylov.jpg',
+    'Graziano Del Monte': 'Graziano_Del_Monte.jpg',
+    'Jill McDowell': 'Jill_McDowell.jpg',
+    'Mahiri Sekibo': 'Mahiri_Sekibo.jpg',
+    'Leslie Spencer': 'leslie_spencer.png',
+    'Margot Fouche': 'margot_fouche.png',
+    'Simone Luciani': 'simone_luciani.png',
+    'Solomon P Jordan': 'Solomon_P_Jordan.jpg',
+    'Tommaso Battista': 'tommaso_battista.png',
+    'Victor Fiesler': 'Victor_Fiesler.jpg',
+    'Wilhelm Adler': 'Wilhelm_Adler.jpg'
   };
   return officerMap[officerName] || officerName;
 }
 
 function getStartContractFilename(contractName){
   const match = contractName.match(/\d+/);
-  return match ? `startcontract${match[0]}` : contractName;
+  return match ? `startcontract${match[0]}.png` : contractName;
 }
 
 function ensureImageModal(){
