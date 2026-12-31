@@ -36,11 +36,6 @@ const data = {
   leeghwaterOfficers: ["Simone Luciani", "Tommaso Battista", "Leslie Spencer", "Margot Fouche"]
 };
 
-const ruleImagePaths = {
-  officersCoreGame: 'assets/images/rules/XOs Core Game.png',
-  officersExpansion: 'assets/images/rules/XOs Expansion.png'
-};
-
 // Single rulebook passages, cut from the core game and Leeghwater rulebooks
 const ruleExcerptDirectory = 'assets/images/rules/excerpts';
 
@@ -70,22 +65,29 @@ const nationRules = {
   'USA': { file: 'nation-usa.webp' }
 };
 
-const officersCoreGame = new Set([
-  'Anton Krylov',
-  'Graziano Del Monte',
-  'Jill McDowell',
-  'Mahiri Sekibo',
-  'Solomon P Jordan',
-  'Victor Fiesler',
-  'Wilhelm Adler'
-]);
+const officerRules = {
+  'Anton Krylov': { file: 'officer-anton-krylov.webp' },
+  'Graziano Del Monte': { file: 'officer-graziano-del-monte.webp' },
+  'Jill McDowell': { file: 'officer-jill-mcdowell.webp' },
+  'Leslie Spencer': { file: 'officer-leslie-spencer.webp' },
+  'Mahiri Sekibo': { file: 'officer-mahiri-sekibo.webp' },
+  'Margot Fouche': { file: 'officer-margot-fouche.webp' },
+  'Simone Luciani': { file: 'officer-simone-luciani.webp' },
+  'Solomon P Jordan': { file: 'officer-solomon-p-jordan.webp' },
+  'Tommaso Battista': { file: 'officer-tommaso-battista.webp' },
+  'Victor Fiesler': { file: 'officer-victor-fiesler.webp' },
+  'Wilhelm Adler': { file: 'officer-wilhelm-adler.webp' }
+};
 
-const officersExpansion = new Set([
-  'Leslie Spencer',
-  'Margot Fouche',
-  'Simone Luciani',
-  'Tommaso Battista'
-]);
+// Rulebook notes on copying another officer with Mahiri Sekibo's special ability
+const mahiriCopyNotes = {
+  'Anton Krylov': "you can copy another Technology tile on your Construction Wheel. To do so, you don't need to insert any tile in the Construction Wheel. You still have to insert the required amount of Machineries.",
+  'Graziano Del Monte': "your level 3 Dams can collect up to 4 Water Drops for the duration of the current turn and as long as the 4 Water Drops don't leave the Dam.",
+  'Leslie Spencer': 'You can copy the special ability without using the corresponding special Technology tile: just put the number of Machineries required by the External Work in the open segment of the Construction Wheel. Then, rotate your Wheel by one segment.',
+  'Margot Fouche': "You can copy perform the special action of a Private Building tile you have activated by placing one of your Engineers in the Bank. You don't receive any Credit from the Bank.",
+  'Simone Luciani': "If you are performing an action in the Contract Office, you'll be able to acquire new Contracts with a temporary Contract limit of 4. You'll be able to hold 4 Contracts in your personal supply until you fulfill one of them - after the fulfillment, your Contracts personal supply limit will get back to 3. If you are performing an action in the Turbine Station, you'll be able to fulfill multiple Contracts with that production action.",
+  'Tommaso Battista': 'You can use one of your Engineer as if it was the Architect.'
+};
 
 function shuffle(arr){
   const a = arr.slice();
@@ -224,7 +226,7 @@ function generateAll(){
   renderStartingDamTiles('#startingDamsList', startingDams);
   renderHeadstreamTiles('#headstreamList', head);
   renderNationalContractTiles('#nationalContracts', nContracts);
-  renderPacks(packs);
+  renderPacks(packs, officerPool);
   renderExpansionTiles('#externalWorksList', externalWorks, 'assets/images/externalworks', 'assets/images/officers/placeholder_officer.png');
   renderExpansionTiles('#privateBuildingsList', privateBuildings, 'assets/images/privatbuildings', 'assets/images/officers/placeholder_officer.png', item=>({ file: `building-${item.filename.replace('.jpg', '.webp')}` }));
   $('#leeghwaterExpansion').classList.toggle('hidden', !expansionEnabled);
@@ -588,6 +590,7 @@ function ensureImageModal(){
       <button type="button" class="image-modal-close" aria-label="Close enlarged image">×</button>
       <div class="image-modal-scroll" tabindex="0">
         <img class="image-modal-image" alt="Enlarged nationboard" />
+        <div class="image-modal-notes"></div>
       </div>
     </div>
   `;
@@ -608,6 +611,13 @@ function openImageModal(src, alt, excerpt){
   const modal = ensureImageModal();
   // excerpts are shown at reading size and scroll, full pages are fitted to the screen
   modal.classList.toggle('is-excerpt', Boolean(excerpt));
+  modal.querySelector('.image-modal-notes').replaceChildren(...((excerpt && excerpt.notes) || []).map(([name, text])=>{
+    const note = document.createElement('p');
+    const strong = document.createElement('strong');
+    strong.textContent = `Effect if you copy ${name}: `;
+    note.append(strong, text);
+    return note;
+  }));
   const image = modal.querySelector('.image-modal-image');
   image.src = src;
   image.alt = alt;
@@ -626,7 +636,7 @@ function closeImageModal(){
   document.body.classList.remove('modal-open');
 }
 
-function renderPacks(packs){
+function renderPacks(packs, officerPool){
   const container = $('#playerPacks');
   container.innerHTML = '';
 
@@ -675,10 +685,7 @@ function renderPacks(packs){
     const officerImg = document.createElement('img');
     officerImg.alt = p.officer;
     setImageWithFallback(officerImg, 'assets/images/officers/officers', getOfficerFilename(p.officer), 'assets/images/officers/placeholder_officer.png');
-    const officerRulesImage = getOfficerRulesImage(p.officer);
-    const officerVisual = officerRulesImage
-      ? createRulesTrigger(officerImg, officerRulesImage, `${p.officer} Officer Rules`)
-      : officerImg;
+    const officerVisual = createExcerptTrigger(officerImg, getOfficerExcerpt(p.officer, officerPool), `${p.officer} Officer`);
 
     const startContractImg = document.createElement('img');
     startContractImg.alt = p.startContract;
@@ -714,16 +721,15 @@ function createPackTile(label, value, visual){
   return tile;
 }
 
-function getOfficerRulesImage(officerName){
-  if(officersCoreGame.has(officerName)){
-    return ruleImagePaths.officersCoreGame;
+function getOfficerExcerpt(officer, officerPool){
+  const excerpt = officerRules[officer];
+  if(officer !== 'Mahiri Sekibo'){
+    return excerpt;
   }
 
-  if(officersExpansion.has(officerName)){
-    return ruleImagePaths.officersExpansion;
-  }
-
-  return null;
+  // only list officers that belong to the chosen game version
+  const notes = Object.entries(mahiriCopyNotes).filter(([name])=>officerPool.includes(name));
+  return { ...excerpt, notes };
 }
 
 function createExcerptTrigger(content, excerpt, title){

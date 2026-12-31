@@ -174,6 +174,8 @@ footer small{font-size:15px}
 .image-modal-image{max-height:84vh}
 .is-excerpt .image-modal-scroll{max-height:84vh;overflow-y:auto}
 .is-excerpt .image-modal-image{width:560px;max-height:none}
+.image-modal-notes{max-width:560px;font-size:18px}
+.image-modal-notes p{padding:10px 12px 0}
 .image-modal-close{
   position:absolute;top:-16px;right:-12px;width:44px;height:44px;padding:0;border-radius:50%;
   border:2px solid var(--gold);background:var(--metal);color:#f3dfb9;font:26px/1 Arial,sans-serif;
@@ -206,6 +208,9 @@ body.modal-open{overflow:hidden}
   #playerPacks{grid-template-columns:minmax(0,1fr)}
   .card{padding:10px 6px}
   .card h3{font-size:17px;margin-bottom:10px}
+  .pack-head{flex-wrap:wrap;gap:4px 10px}
+  .pack-head h3{flex:none;font-size:23px}
+  .pack-ability{flex:none;font-size:17px}
   #bonusList{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
   #advTechList,#nationalContracts,.expansion-tile-list{gap:10px}
   .results-row-three{gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr)}
