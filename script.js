@@ -31,9 +31,9 @@ const data = {
   nations: ["Germany","France","Italy","USA"],
   additionalNations: ["Netherlands"],
   startContracts: ["Start 1","Start 2","Start 3","Start 4"],
-  officers: ["Wilhelm Adler","Graziano Del Monte","Victor Fiesler","Jill McDowell","Solomon P Jordan","Anton Krylov","Mahiri Sekibo"],
+  officers: ["Wilhelm Adler","Graziano Del Monte","Viktor Fiesler","Jill McDowell","Solomon P. Jordan","Anton Krylov","Mahiri Sekibo"],
   additionalOfficers: ["Simone Luciani", "Tommaso Battista"],
-  leeghwaterOfficers: ["Simone Luciani", "Tommaso Battista", "Leslie Spencer", "Margot Fouche"]
+  leeghwaterOfficers: ["Simone Luciani", "Tommaso Battista", "Leslie Spencer", "Margot Fouché"]
 };
 
 // Single rulebook passages, cut from the core game and Leeghwater rulebooks
@@ -71,11 +71,11 @@ const officerRules = {
   'Jill McDowell': { file: 'officer-jill-mcdowell.webp' },
   'Leslie Spencer': { file: 'officer-leslie-spencer.webp' },
   'Mahiri Sekibo': { file: 'officer-mahiri-sekibo.webp' },
-  'Margot Fouche': { file: 'officer-margot-fouche.webp' },
+  'Margot Fouché': { file: 'officer-margot-fouche.webp' },
   'Simone Luciani': { file: 'officer-simone-luciani.webp' },
-  'Solomon P Jordan': { file: 'officer-solomon-p-jordan.webp' },
+  'Solomon P. Jordan': { file: 'officer-solomon-p-jordan.webp' },
   'Tommaso Battista': { file: 'officer-tommaso-battista.webp' },
-  'Victor Fiesler': { file: 'officer-victor-fiesler.webp' },
+  'Viktor Fiesler': { file: 'officer-victor-fiesler.webp' },
   'Wilhelm Adler': { file: 'officer-wilhelm-adler.webp' }
 };
 
@@ -84,7 +84,7 @@ const mahiriCopyNotes = {
   'Anton Krylov': "you can copy another Technology tile on your Construction Wheel. To do so, you don't need to insert any tile in the Construction Wheel. You still have to insert the required amount of Machineries.",
   'Graziano Del Monte': "your level 3 Dams can collect up to 4 Water Drops for the duration of the current turn and as long as the 4 Water Drops don't leave the Dam.",
   'Leslie Spencer': 'You can copy the special ability without using the corresponding special Technology tile: just put the number of Machineries required by the External Work in the open segment of the Construction Wheel. Then, rotate your Wheel by one segment.',
-  'Margot Fouche': "You can copy perform the special action of a Private Building tile you have activated by placing one of your Engineers in the Bank. You don't receive any Credit from the Bank.",
+  'Margot Fouché': "You can copy perform the special action of a Private Building tile you have activated by placing one of your Engineers in the Bank. You don't receive any Credit from the Bank.",
   'Simone Luciani': "If you are performing an action in the Contract Office, you'll be able to acquire new Contracts with a temporary Contract limit of 4. You'll be able to hold 4 Contracts in your personal supply until you fulfill one of them - after the fulfillment, your Contracts personal supply limit will get back to 3. If you are performing an action in the Turbine Station, you'll be able to fulfill multiple Contracts with that production action.",
   'Tommaso Battista': 'You can use one of your Engineer as if it was the Architect.'
 };
@@ -560,11 +560,11 @@ function getOfficerFilename(officerName){
     'Jill McDowell': 'Jill_McDowell.jpg',
     'Mahiri Sekibo': 'Mahiri_Sekibo.jpg',
     'Leslie Spencer': 'leslie_spencer.png',
-    'Margot Fouche': 'margot_fouche.png',
+    'Margot Fouché': 'margot_fouche.png',
     'Simone Luciani': 'simone_luciani.png',
-    'Solomon P Jordan': 'Solomon_P_Jordan.jpg',
+    'Solomon P. Jordan': 'Solomon_P_Jordan.jpg',
     'Tommaso Battista': 'tommaso_battista.png',
-    'Victor Fiesler': 'Victor_Fiesler.jpg',
+    'Viktor Fiesler': 'Victor_Fiesler.jpg',
     'Wilhelm Adler': 'Wilhelm_Adler.jpg'
   };
   return officerMap[officerName] || officerName;
