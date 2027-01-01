@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Barrage Random Setup</title>
-  <link rel="stylesheet" href="style.css?v=24" />
+  <link rel="stylesheet" href="style.css?v=25" />
 </head>
 <body class="no-setup">
   <main class="container">
@@ -25,12 +25,18 @@
         <path d="M0 108h1200v14H0z" fill="#7d8371"/><path d="M0 122h1200v5H0z" fill="#171412"/>
         <rect width="1200" height="300" fill="url(#shade)"/>
       </svg>
-      <h1><span class="cover-title">Barrage</span> <span class="cover-subtitle">Random Setup</span></h1>
+      <div class="cover-head">
+        <h1><span class="cover-title" data-i18n="gameName">Barrage</span> <span class="cover-subtitle">Random Setup</span></h1>
+        <div class="languages" role="group" aria-label="Language / Sprache">
+          <button type="button" class="language-btn" data-lang="de" lang="de" aria-label="Deutsch" title="Deutsch" aria-pressed="false"><img src="assets/images/officers/nations/flaggermany.svg" alt="" /></button>
+          <button type="button" class="language-btn" data-lang="en" lang="en" aria-label="English" title="English" aria-pressed="true"><img src="assets/images/officers/nations/flagunitedkingdom.svg" alt="" /></button>
+        </div>
+      </div>
     </header>
 
-    <section class="controls" aria-label="Setup options">
+    <section class="controls" aria-label="Setup options" data-i18n-label="setupOptions">
       <div class="players" role="group" aria-labelledby="playersLabel">
-        <span class="control-label" id="playersLabel">Select players:</span>
+        <span class="control-label" id="playersLabel" data-i18n="selectPlayers">Select players:</span>
         <div class="player-buttons">
           <button class="player-btn" data-players="2" aria-pressed="false">2</button>
           <button class="player-btn" data-players="3" aria-pressed="false">3</button>
@@ -38,24 +44,24 @@
         </div>
       </div>
 
-      <div class="toggles" role="radiogroup" aria-label="Game version">
+      <div class="toggles" role="radiogroup" aria-label="Game version" data-i18n-label="gameVersion">
         <label class="toggle">
           <input type="radio" name="edition" id="baseGameToggle" checked />
-          <span>Barrage Base Game</span>
+          <span data-i18n="baseGame">Barrage Base Game</span>
         </label>
         <label class="toggle">
           <input type="radio" name="edition" id="additionalNationsToggle" />
-          <span>Additional nations and officers</span>
+          <span data-i18n="additionalNations">Additional nations and officers</span>
         </label>
         <label class="toggle">
           <input type="radio" name="edition" id="leeghwaterToggle" />
-          <span>The Leeghwater Project</span>
+          <span data-i18n="leeghwater">The Leeghwater Project</span>
         </label>
       </div>
 
       <div class="actions">
-        <button id="randomBtn" class="primary">Random Generate</button>
-        <button id="exportBtn" disabled>Save setup as .jpg</button>
+        <button id="randomBtn" class="primary" data-i18n="generate">Random Generate</button>
+        <button id="exportBtn" disabled data-i18n="save">Save setup as .jpg</button>
       </div>
     </section>
 
@@ -64,70 +70,70 @@
       <p id="leeghwaterOptionsText">Adds Netherlands, the expanded officer pool, two bonus tiles, the private building tech tile, external works and private buildings.</p>
     </section>
 
-    <p class="empty-note">Choose your options, then press Random Generate to draw a setup.</p>
+    <p class="empty-note" data-i18n="emptyNote">Choose your options, then press Random Generate to draw a setup.</p>
 
-    <p class="rules-tooltip">Hint: click any + symbol to see its rules.</p>
+    <p class="rules-tooltip" data-i18n="rulesHint">Hint: click any + symbol to see its rules.</p>
 
     <section id="results">
-      <h2 class="section-title"><span>Generated Setup</span></h2>
+      <h2 class="section-title"><span data-i18n="generatedSetup">Generated Setup</span></h2>
 
       <div class="card">
-        <h3>Bonus Tiles (I - V)</h3>
+        <h3 data-i18n="bonusTiles">Bonus Tiles (I - V)</h3>
         <ol id="bonusList"></ol>
       </div>
 
       <div class="results-row results-row-two">
         <div class="card">
-          <h3>Advanced Technology Tiles</h3>
+          <h3 data-i18n="advTechTiles">Advanced Technology Tiles</h3>
           <ul id="advTechList"></ul>
         </div>
 
         <div class="card">
-          <h3>National Contract Tiles</h3>
+          <h3 data-i18n="nationalContracts">National Contract Tiles</h3>
           <ul id="nationalContracts"></ul>
         </div>
       </div>
 
       <div class="results-row results-row-three">
         <div class="card">
-          <h3>Objective Tile</h3>
+          <h3 data-i18n="objectiveTiles">Objective Tile</h3>
           <div id="objective"></div>
         </div>
 
         <div class="card">
-          <h3>Starting Dams</h3>
+          <h3 data-i18n="startingDams">Starting Dams</h3>
           <ol id="startingDamsList"></ol>
         </div>
 
         <div class="card">
-          <h3>Headstream Tiles</h3>
+          <h3 data-i18n="headstreamTiles">Headstream Tiles</h3>
           <ol id="headstreamList"></ol>
         </div>
       </div>
 
       <div id="leeghwaterExpansion" class="results-row results-row-two hidden">
         <div class="card">
-          <h3>External Works</h3>
+          <h3 data-i18n="externalWorks">External Works</h3>
           <ul id="externalWorksList" class="expansion-tile-list"></ul>
         </div>
 
         <div class="card">
-          <h3>Private Buildings</h3>
+          <h3 data-i18n="privateBuildings">Private Buildings</h3>
           <ul id="privateBuildingsList" class="expansion-tile-list"></ul>
         </div>
       </div>
 
-      <h2 class="section-title"><span>Player Picks</span></h2>
+      <h2 class="section-title"><span data-i18n="playerPicks">Player Picks</span></h2>
       <div id="playerPacks"></div>
     </section>
 
     <footer>
-      <p>Barrage Random Setup created by Pantherrochen</p>
-      <small>Note: Images and official assets must be provided by the user and used only with permission.</small>
+      <p data-i18n="credit">Barrage Random Setup created by Pantherrochen</p>
+      <small data-i18n="assetNote">Note: Images and official assets must be provided by the user and used only with permission.</small>
     </footer>
   </main>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <script src="script.js?v=16"></script>
+  <script src="script.js?v=17"></script>
 </body>
 </html>

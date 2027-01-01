@@ -56,7 +56,8 @@ button{cursor:pointer}
   background:#15110f;border-radius:26px 26px 0 0;border-bottom:3px solid var(--gold);
 }
 .cover-art{position:absolute;inset:0;width:100%;height:100%}
-.cover h1{position:relative;filter:drop-shadow(0 3px 5px rgba(0,0,0,.95))}
+.cover-head{position:relative;display:flex;align-items:center;gap:clamp(12px,4vw,44px);padding:0 12px}
+.cover h1{filter:drop-shadow(0 3px 5px rgba(0,0,0,.95))}
 .cover-title,.cover-subtitle{
   display:block;text-transform:uppercase;color:#d9c188;
   background:linear-gradient(#f8ecc4,#d2b878 48%,#a5813f 54%,#ecd9a0);
@@ -67,6 +68,15 @@ button{cursor:pointer}
 .cover-subtitle::before,.cover-subtitle::after{content:"";display:block;height:2px;background:#d9c188}
 .cover-subtitle::before{margin-bottom:5px}
 .cover-subtitle::after{margin-top:5px}
+
+/* "Wasserkraft" is longer than "Barrage" */
+:lang(de) .cover-title{font-size:clamp(25px,8.2vw,86px)}
+.languages{display:flex;gap:12px}
+.language-btn{padding:0;border:2px solid #120e0c;border-radius:5px;background:none;line-height:0;opacity:.6}
+.language-btn img{width:58px;border-radius:3px}
+.language-btn:hover{opacity:1}
+.language-btn[aria-pressed="true"]{opacity:1;box-shadow:0 0 0 3px var(--gold)}
+.cover :focus-visible{outline-color:#fff}
 
 /* Controls */
 .controls{display:grid;grid-template-columns:auto 1fr auto;gap:16px 40px;align-items:center;padding:26px 0}
@@ -165,6 +175,7 @@ footer small{font-size:15px}
 
 /* Frame for the exported picture */
 #results.exporting{margin:0 -40px;padding:26px;border:16px solid var(--metal);background:var(--paper)}
+.exporting .results-row-three h3:lang(de){font-size:18px}
 .exporting .pack-enlarge-hint,.exporting .pack-ability,.exporting .rules-plus-badge{display:none}
 
 /* Enlarged image */
@@ -174,8 +185,10 @@ footer small{font-size:15px}
 .image-modal-image{max-height:84vh}
 .is-excerpt .image-modal-scroll{max-height:84vh;overflow-y:auto}
 .is-excerpt .image-modal-image{width:560px;max-height:none}
-.image-modal-notes{max-width:560px;font-size:18px}
+.image-modal-intro,.image-modal-notes{max-width:560px;font-size:18px}
 .image-modal-notes p{padding:10px 12px 0}
+.image-modal-intro p{padding:0 12px 10px}
+.image-modal-intro strong{display:block;font-size:22px}
 .image-modal-close{
   position:absolute;top:-16px;right:-12px;width:44px;height:44px;padding:0;border-radius:50%;
   border:2px solid var(--gold);background:var(--metal);color:#f3dfb9;font:26px/1 Arial,sans-serif;
@@ -196,6 +209,8 @@ body.modal-open{overflow:hidden}
   .rivet:nth-of-type(-n+2){top:-12px}
   .rivet:nth-of-type(n+3){bottom:-12px}
   .cover{height:190px;margin:0 -12px;border-radius:16px 16px 0 0}
+  .languages{flex-direction:column}
+  .language-btn img{width:44px}
   .controls{grid-template-columns:1fr;gap:12px;padding:18px 0}
   .players{display:flex;align-items:center;justify-content:space-between}
   .control-label{margin:0}
@@ -216,6 +231,8 @@ body.modal-open{overflow:hidden}
   .results-row-three{gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr)}
   .results-row-three .card{padding:10px 4px}
   .results-row-three h3{font-size:clamp(12.5px,3.6vw,15px)}
+  .card h3:lang(de){font-size:clamp(11.5px,3.8vw,16px)}
+  .results-row-three .card h3:lang(de){font-size:clamp(11.5px,3.3vw,15px)}
   #leeghwaterExpansion{grid-template-columns:minmax(0,1fr)}
   .expansion-tile-image{width:100px}
   .objective-tile-image{width:88px}

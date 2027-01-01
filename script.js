@@ -36,8 +36,12 @@ const data = {
   leeghwaterOfficers: ["Simone Luciani", "Tommaso Battista", "Leslie Spencer", "Margot Fouché"]
 };
 
-// Single rulebook passages, cut from the core game and Leeghwater rulebooks
-const ruleExcerptDirectory = 'assets/images/rules/excerpts';
+// Single rulebook passages, cut from the core game and Leeghwater rulebooks.
+// Both languages use the same file names.
+const ruleExcerptDirectories = {
+  en: 'assets/images/rules/excerpts',
+  de: 'assets/images/rules/excerpts/de'
+};
 
 const objectiveRules = {
   'Objective 1': { file: 'objective-1.webp' },
@@ -79,15 +83,207 @@ const officerRules = {
   'Wilhelm Adler': { file: 'officer-wilhelm-adler.webp' }
 };
 
-// Rulebook notes on copying another officer with Mahiri Sekibo's special ability
-const mahiriCopyNotes = {
-  'Anton Krylov': "you can copy another Technology tile on your Construction Wheel. To do so, you don't need to insert any tile in the Construction Wheel. You still have to insert the required amount of Machineries.",
-  'Graziano Del Monte': "your level 3 Dams can collect up to 4 Water Drops for the duration of the current turn and as long as the 4 Water Drops don't leave the Dam.",
-  'Leslie Spencer': 'You can copy the special ability without using the corresponding special Technology tile: just put the number of Machineries required by the External Work in the open segment of the Construction Wheel. Then, rotate your Wheel by one segment.',
-  'Margot Fouché': "You can copy perform the special action of a Private Building tile you have activated by placing one of your Engineers in the Bank. You don't receive any Credit from the Bank.",
-  'Simone Luciani': "If you are performing an action in the Contract Office, you'll be able to acquire new Contracts with a temporary Contract limit of 4. You'll be able to hold 4 Contracts in your personal supply until you fulfill one of them - after the fulfillment, your Contracts personal supply limit will get back to 3. If you are performing an action in the Turbine Station, you'll be able to fulfill multiple Contracts with that production action.",
-  'Tommaso Battista': 'You can use one of your Engineer as if it was the Architect.'
+// Interface texts. The German wording follows the German rulebooks
+// (Wasserkraft and Das Leeghwater-Projekt), rule texts are quoted from them.
+const texts = {
+  en: {
+    gameName: 'Barrage',
+    setupOptions: 'Setup options',
+    gameVersion: 'Game version',
+    selectPlayers: 'Select players:',
+    baseGame: 'Barrage Base Game',
+    additionalNations: 'Additional nations and officers',
+    leeghwater: 'The Leeghwater Project',
+    generate: 'Random Generate',
+    save: 'Save setup as .jpg',
+    leeghwaterOptions: 'Leeghwater Options',
+    leeghwaterOptionsText: 'Adds Netherlands, the expanded officer pool, two bonus tiles, the private building tech tile, external works and private buildings.',
+    baseGamePlus: 'Base Game Plus',
+    baseGamePlusText: 'Adds Netherlands, Simone Luciani and Tommaso Battista.',
+    emptyNote: 'Choose your options, then press Random Generate to draw a setup.',
+    rulesHint: 'Hint: click any + symbol to see its rules.',
+    generatedSetup: 'Generated Setup',
+    bonusTiles: 'Bonus Tiles (I - V)',
+    advTechTiles: 'Advanced Technology Tiles',
+    advTechTile: 'Advanced Technology Tile',
+    nationalContracts: 'National Contract Tiles',
+    objectiveTiles: 'Objective Tile',
+    objectiveTile: 'Objective Tile',
+    startingDams: 'Starting Dams',
+    startingDamTop: 'Starting Dam Top',
+    startingDamMiddle: 'Starting Dam Middle',
+    startingDamBottom: 'Starting Dam Bottom',
+    headstreamTiles: 'Headstream Tiles',
+    headstream: 'Headstream',
+    externalWorks: 'External Works',
+    privateBuildings: 'Private Buildings',
+    playerPicks: 'Player Picks',
+    specialAbility: 'Special ability',
+    nationboard: 'Nationboard',
+    enlarge: 'Click to enlarge',
+    officer: 'Officer',
+    startingContract: 'Starting contract',
+    openRules: 'Open rules',
+    viewRules: 'Click to view rules',
+    closeImage: 'Close enlarged image',
+    exportUnavailable: 'Image export is not available right now.',
+    exportFailed: 'Could not create the JPG download.',
+    exportFilename: 'barrage-setup.jpg',
+    credit: 'Barrage Random Setup created by Pantherrochen',
+    assetNote: 'Note: Images and official assets must be provided by the user and used only with permission.',
+    // the English company passages already contain the introduction
+    companyIntro: [],
+    copyEffect: name=>`Effect if you copy ${name}:`,
+    // Rulebook notes on copying another officer with Mahiri Sekibo's special ability
+    mahiriCopyNotes: {
+      'Anton Krylov': "you can copy another Technology tile on your Construction Wheel. To do so, you don't need to insert any tile in the Construction Wheel. You still have to insert the required amount of Machineries.",
+      'Graziano Del Monte': "your level 3 Dams can collect up to 4 Water Drops for the duration of the current turn and as long as the 4 Water Drops don't leave the Dam.",
+      'Leslie Spencer': 'You can copy the special ability without using the corresponding special Technology tile: just put the number of Machineries required by the External Work in the open segment of the Construction Wheel. Then, rotate your Wheel by one segment.',
+      'Margot Fouché': "You can copy perform the special action of a Private Building tile you have activated by placing one of your Engineers in the Bank. You don't receive any Credit from the Bank.",
+      'Simone Luciani': "If you are performing an action in the Contract Office, you'll be able to acquire new Contracts with a temporary Contract limit of 4. You'll be able to hold 4 Contracts in your personal supply until you fulfill one of them - after the fulfillment, your Contracts personal supply limit will get back to 3. If you are performing an action in the Turbine Station, you'll be able to fulfill multiple Contracts with that production action.",
+      'Tommaso Battista': 'You can use one of your Engineer as if it was the Architect.'
+    },
+    items: {}
+  },
+  de: {
+    // \u00ad marks where a long heading may break on a phone
+    gameName: 'Wasserkraft',
+    setupOptions: 'Optionen für den Aufbau',
+    gameVersion: 'Spielversion',
+    selectPlayers: 'Anzahl der Spieler:',
+    baseGame: 'Wasserkraft Grundspiel',
+    additionalNations: 'Weitere Unternehmen und Chefingenieure',
+    leeghwater: 'Das Leeghwater-Projekt',
+    generate: 'Zufälliger Aufbau',
+    save: 'Aufbau als .jpg speichern',
+    leeghwaterOptions: 'Das Leeghwater-Projekt',
+    leeghwaterOptionsText: 'Ergänzt die Niederlande, 4 neue Chefingenieure, 2 neue Bonusplättchen, das fortgeschrittene Technologieplättchen „Gebäude“, Auftragsarbeiten und private Gebäude.',
+    baseGamePlus: 'Grundspiel Plus',
+    baseGamePlusText: 'Ergänzt die Niederlande, Simone Luciani und Tommaso Battista.',
+    emptyNote: 'Wählt eure Optionen und drückt dann auf „Zufälliger Aufbau“.',
+    rulesHint: 'Tipp: Klickt auf ein +, um die passende Regel zu sehen.',
+    generatedSetup: 'Allgemeiner Aufbau',
+    bonusTiles: 'Bonusplättchen (I – V)',
+    advTechTiles: 'Fortgeschrittene Technologie\u00adplättchen',
+    advTechTile: 'Fortgeschrittenes Technologieplättchen',
+    nationalContracts: 'Staatliche Vertrags\u00adplättchen',
+    objectiveTiles: 'Ziel\u00adplättchen',
+    objectiveTile: 'Zielplättchen',
+    startingDams: 'Startauf\u00adstellungs\u00adplättchen',
+    startingDamTop: 'Startaufstellungsplättchen Berge',
+    startingDamMiddle: 'Startaufstellungsplättchen Hügel',
+    startingDamBottom: 'Startaufstellungsplättchen Vorland',
+    headstreamTiles: 'Quellen\u00adplättchen',
+    headstream: 'Quelle',
+    externalWorks: 'Auftragsarbeiten',
+    privateBuildings: 'Private Gebäude',
+    playerPicks: 'Auswahl der Unternehmen',
+    specialAbility: 'Spezialfähigkeit',
+    nationboard: 'Unternehmensplan',
+    enlarge: 'Zum Vergrößern klicken',
+    officer: 'Chefingenieur',
+    startingContract: 'Startvertrag',
+    openRules: 'Regel öffnen',
+    viewRules: 'Klicken, um die Regel zu sehen',
+    closeImage: 'Vergrößertes Bild schließen',
+    exportUnavailable: 'Das Bild kann gerade nicht gespeichert werden.',
+    exportFailed: 'Die JPG-Datei konnte nicht erstellt werden.',
+    exportFilename: 'wasserkraft-aufbau.jpg',
+    credit: 'Wasserkraft Random Setup, erstellt von Pantherrochen',
+    assetNote: 'Hinweis: Bilder und offizielles Spielmaterial müssen vom Nutzer bereitgestellt und dürfen nur mit Erlaubnis verwendet werden.',
+    companyIntro: [['Unternehmenspläne', 'Das Einkommen für den Bau gewisser Bauteile ist auf allen Unternehmensplänen unterschiedlich. Außerdem hat jedes Unternehmen eine einzigartige Spezialfähigkeit, die jedoch erst aktiviert wird, wenn ihr euer drittes Turbinenhaus gebaut habt. Sobald ihr euer zweites Turbinenhaus gebaut habt, erhaltet ihr einen permanenten Bonus von +1 bei jeder Energieproduktion. Sobald ihr euer viertes Turbinenhaus gebaut habt, erhaltet ihr einen zusätzlichen permanenten Bonus von +2 bei jeder Energieproduktion, insgesamt also +3.']],
+    copyEffect: name=>`Wenn du ${name} kopierst:`,
+    mahiriCopyNotes: {
+      'Anton Krylov': 'Du darfst 1 Technologieplättchen auf deiner Bauscheibe kopieren. Baue, ohne ein Technologieplättchen in das obere Segment deiner Bauscheibe zu platzieren. Platziere ganz normal die benötigten Maschinen.',
+      'Graziano Del Monte': 'Die Fähigkeit, 4 Wasser zu stauen, gilt für deine weitere Aktion und danach so lange, bis du mit den zusätzlichen Wassereinheiten Energie produzierst.',
+      'Leslie Spencer': 'Du kannst die Sonderfähigkeit kopieren, ohne das Sondertechnologieplättchen zu nutzen. Lege die benötigten Maschinen in das oberste Segment deiner Bauscheibe und drehe sie danach um 1 Schritt.',
+      'Margot Fouché': 'Du kannst die Aktion eines von dir aktivierten privaten Gebäudeplättchens nutzen, indem du 1 deiner Arbeiter auf der Bank platzierst. Du erhältst dafür kein Geld.',
+      'Simone Luciani': 'Wenn du mit deiner weiteren Aktion im Patentamt Verträge nimmst, darfst du nach der Aktion bis zu 4 Verträge behalten, so lange, bis du 1 davon erfüllst. Danach gilt für dich wieder das normale Limit von 3 Verträgen. Wenn du mit deiner weiteren Aktion in der Kraftwerkssteuerung Energie produzierst, darfst du mit dieser Energieproduktion mehrere Verträge erfüllen.',
+      'Tommaso Battista': 'Du kannst einen der Arbeiter einsetzen, als wäre es der Architekt.'
+    },
+    // German names of the tiles and companies in data
+    items: {
+      'Base I': 'Grundmauer I',
+      'Elevation I': 'Erhöhung I',
+      'Conduit I': 'Rohrwerk I',
+      'Powerhouse I': 'Turbinenhaus I',
+      'Wildcard I': 'Joker I',
+      'Private Building 1': 'Gebäude I',
+      'Cofferdam': 'Fangedamm',
+      'Control Station': 'Kontrollstation',
+      'Customer Office': 'Vermittlungsagentur',
+      'Development Office': 'Entwicklungsbüro',
+      'Energy Relay Field': 'Teslaspulen',
+      'Financial Division': 'Finanzabteilung',
+      'Loan Agency': 'Kreditbüro',
+      'Research Lab': 'Forschungslabor',
+      'Robot Factory': 'Roboterfabrik',
+      'Wind Farm': 'Windpark',
+      'Germany': 'Deutschland',
+      'France': 'Frankreich',
+      'Italy': 'Italien',
+      'Netherlands': 'Niederlande'
+    },
+    // for numbered tiles such as "Contract 3"
+    itemTypes: {
+      'Bonus': 'Bonusplättchen',
+      'External Work': 'Auftragsarbeit',
+      'Objective': 'Zielplättchen',
+      'Contract': 'Staatlicher Vertrag',
+      'Start': 'Startvertrag'
+    }
+  }
 };
+
+const languageStorageKey = 'barrage-language';
+let language = readStoredLanguage();
+
+function readStoredLanguage(){
+  try{
+    return localStorage.getItem(languageStorageKey) === 'de' ? 'de' : 'en';
+  }catch(error){
+    // storage can be blocked by the browser
+    return 'en';
+  }
+}
+
+function t(key){
+  return texts[language][key];
+}
+
+function itemName(name){
+  const { items, itemTypes } = texts[language];
+  if(items[name] || !itemTypes){
+    return items[name] || name;
+  }
+
+  const numbered = name.match(/^(.+) (\w)$/);
+  return numbered && itemTypes[numbered[1]] ? `${itemTypes[numbered[1]]} ${numbered[2]}` : name;
+}
+
+function setLanguage(newLanguage){
+  language = newLanguage;
+  try{
+    localStorage.setItem(languageStorageKey, language);
+  }catch(error){
+    // the choice then only lasts until the page is closed
+  }
+  applyLanguage();
+}
+
+function applyLanguage(){
+  document.documentElement.lang = language;
+  document.title = `${t('gameName')} Random Setup`;
+  $all('[data-i18n]').forEach(el=>{ el.textContent = t(el.dataset.i18n); });
+  $all('[data-i18n-label]').forEach(el=>el.setAttribute('aria-label', t(el.dataset.i18nLabel)));
+  $all('.language-btn').forEach(btn=>btn.setAttribute('aria-pressed', String(btn.dataset.lang === language)));
+  syncToggleText();
+
+  // keep the drawn setup, only its texts change
+  if(window.lastSetup){
+    renderSetup(window.lastSetup);
+  }
+}
 
 function shuffle(arr){
   const a = arr.slice();
@@ -135,29 +331,18 @@ function syncToggleText(){
   const leeghwaterChecked = $('#leeghwaterToggle').checked;
   const additionalChecked = $('#additionalNationsToggle').checked;
   const options = $('#leeghwaterOptions');
-  const title = $('#leeghwaterOptionsTitle');
-  const text = $('#leeghwaterOptionsText');
+  const key = leeghwaterChecked ? 'leeghwaterOptions' : 'baseGamePlus';
 
-  if(leeghwaterChecked){
-    title.textContent = 'Leeghwater Options';
-    text.textContent = 'Adds Netherlands, the expanded officer pool, two bonus tiles, the private building tech tile, external works and private buildings.';
-    options.classList.remove('hidden');
-    return;
-  }
-
-  if(additionalChecked){
-    title.textContent = 'Base Game Plus';
-    text.textContent = 'Adds Netherlands, Simone Luciani and Tommaso Battista.';
-    options.classList.remove('hidden');
-    return;
-  }
-
-  options.classList.add('hidden');
+  $('#leeghwaterOptionsTitle').textContent = t(key);
+  $('#leeghwaterOptionsText').textContent = t(`${key}Text`);
+  options.classList.toggle('hidden', !leeghwaterChecked && !additionalChecked);
 }
 
 $all('input[name="edition"]').forEach(input=>input.addEventListener('change', syncToggleText));
 // the browser may restore an earlier choice on reload
-syncToggleText();
+applyLanguage();
+
+$all('.language-btn').forEach(btn=>btn.addEventListener('click', ()=>setLanguage(btn.dataset.lang)));
 
 $('#randomBtn').addEventListener('click', generateAll);
 $('#exportBtn').addEventListener('click', saveSetupAsJpg);
@@ -219,24 +404,26 @@ function generateAll(){
     });
   }
 
-  // Render
-  renderBonusTiles('#bonusList', bonus.map(b=>({label:b})));
-  renderAdvTechTiles('#advTechList', adv.map(item=>({label:item})));
-  renderObjectiveTile('#objective', obj);
-  renderStartingDamTiles('#startingDamsList', startingDams);
-  renderHeadstreamTiles('#headstreamList', head);
-  renderNationalContractTiles('#nationalContracts', nContracts);
-  renderPacks(packs, officerPool);
-  renderExpansionTiles('#externalWorksList', externalWorks, 'assets/images/externalworks', 'assets/images/officers/placeholder_officer.png');
-  renderExpansionTiles('#privateBuildingsList', privateBuildings, 'assets/images/privatbuildings', 'assets/images/officers/placeholder_officer.png', item=>({ file: `building-${item.filename.replace('.jpg', '.webp')}` }));
-  $('#leeghwaterExpansion').classList.toggle('hidden', !expansionEnabled);
+  // store last generated for export and for switching the language
+  window.lastSetup = {players, bonus, adv, obj, startingDams, head, nContracts, packs, officerPool, expansionEnabled, externalWorks, privateBuildings};
+  renderSetup(window.lastSetup);
 
   // reveal the results after the first draw
   document.body.classList.remove('no-setup');
   $('#exportBtn').disabled = false;
+}
 
-  // store last generated for export
-  window.lastSetup = {players, bonus, adv, obj, startingDams, head, nContracts, packs, expansionEnabled, externalWorks, privateBuildings};
+function renderSetup(setup){
+  renderBonusTiles('#bonusList', setup.bonus.map(b=>({label:b})));
+  renderAdvTechTiles('#advTechList', setup.adv.map(item=>({label:item})));
+  renderObjectiveTile('#objective', setup.obj);
+  renderStartingDamTiles('#startingDamsList', setup.startingDams);
+  renderHeadstreamTiles('#headstreamList', setup.head);
+  renderNationalContractTiles('#nationalContracts', setup.nContracts);
+  renderPacks(setup.packs, setup.officerPool);
+  renderExpansionTiles('#externalWorksList', setup.externalWorks, 'assets/images/externalworks', 'assets/images/officers/placeholder_officer.png');
+  renderExpansionTiles('#privateBuildingsList', setup.privateBuildings, 'assets/images/privatbuildings', 'assets/images/officers/placeholder_officer.png', item=>({ file: `building-${item.filename.replace('.jpg', '.webp')}` }));
+  $('#leeghwaterExpansion').classList.toggle('hidden', !setup.expansionEnabled);
 }
 
 function renderList(selector, items){
@@ -262,7 +449,7 @@ function renderBonusTiles(selector, items){
 
     const img = document.createElement('img');
     img.className = 'bonus-tile-image';
-    img.alt = item.label;
+    img.alt = itemName(item.label);
     setImageWithFallback(img, 'assets/images/bonustiles', getBonusTileFilename(item.label), 'assets/images/officers/placeholder_officer.png');
 
     li.appendChild(numeral);
@@ -280,10 +467,10 @@ function renderAdvTechTiles(selector, items){
 
     const img = document.createElement('img');
     img.className = 'adv-tech-tile-image';
-    img.alt = item.label;
+    img.alt = itemName(item.label);
     setImageWithFallback(img, 'assets/images/advancedtechnologytiles', getAdvTechTileFilename(item.label), 'assets/images/officers/placeholder_officer.png');
 
-    li.appendChild(createExcerptTrigger(img, advTechRules[item.label], `${item.label} Advanced Technology Tile`));
+    li.appendChild(createExcerptTrigger(img, advTechRules[item.label], `${itemName(item.label)}, ${t('advTechTile')}`));
     el.appendChild(li);
   });
 }
@@ -294,9 +481,9 @@ function renderObjectiveTile(selector, objective){
 
   const img = document.createElement('img');
   img.className = 'objective-tile-image';
-  img.alt = objective;
+  img.alt = itemName(objective);
   setImageWithFallback(img, 'assets/images/objectivetiles', getObjectiveTileFilename(objective), 'assets/images/officers/placeholder_officer.png');
-  const objectiveTrigger = createExcerptTrigger(img, objectiveRules[objective], 'Objective Tile');
+  const objectiveTrigger = createExcerptTrigger(img, objectiveRules[objective], t('objectiveTile'));
 
   el.appendChild(objectiveTrigger);
 }
@@ -315,7 +502,7 @@ function renderHeadstreamTiles(selector, items){
 
     const img = document.createElement('img');
     img.className = 'headstream-tile-image';
-    img.alt = `Headstream ${index + 1}`;
+    img.alt = `${t('headstream')} ${index + 1}`;
     setImageWithFallback(img, 'assets/images/headstream', getHeadstreamTileFilename(item), 'assets/images/officers/placeholder_officer.png');
 
     li.appendChild(numeral);
@@ -334,21 +521,21 @@ function renderStartingDamTiles(selector, items){
 
   const mImg = document.createElement('img');
   mImg.className = 'starting-dam-tile-image';
-  mImg.alt = 'Starting Dam Top';
+  mImg.alt = t('startingDamTop');
   mImg.loading = 'lazy';
   mImg.decoding = 'async';
   setImageWithFallback(mImg, startingDamDirectory, `${items.m}.webp`, 'assets/images/officers/placeholder_officer.png');
 
   const hImg = document.createElement('img');
   hImg.className = 'starting-dam-tile-image';
-  hImg.alt = 'Starting Dam Middle';
+  hImg.alt = t('startingDamMiddle');
   hImg.loading = 'lazy';
   hImg.decoding = 'async';
   setImageWithFallback(hImg, startingDamDirectory, `${items.h}.webp`, 'assets/images/officers/placeholder_officer.png');
 
   const pImg = document.createElement('img');
   pImg.className = 'starting-dam-tile-image';
-  pImg.alt = 'Starting Dam Bottom';
+  pImg.alt = t('startingDamBottom');
   pImg.loading = 'lazy';
   pImg.decoding = 'async';
   setImageWithFallback(pImg, startingDamDirectory, `${items.p}.webp`, 'assets/images/officers/placeholder_officer.png');
@@ -377,7 +564,7 @@ function renderNationalContractTiles(selector, items){
 
     const img = document.createElement('img');
     img.className = 'national-contract-image';
-    img.alt = item;
+    img.alt = itemName(item);
     setImageWithFallback(img, 'assets/images/nationalcontracts', getNationalContractFilename(item), 'assets/images/officers/placeholder_officer.png');
 
     li.appendChild(img);
@@ -395,11 +582,11 @@ function renderExpansionTiles(selector, items, directory, fallbackPath, getExcer
 
     const img = document.createElement('img');
     img.className = 'expansion-tile-image';
-    img.alt = item.label;
+    img.alt = itemName(item.label);
     setImageWithFallback(img, directory, item.filename, fallbackPath);
 
     if(getExcerpt){
-      li.appendChild(createExcerptTrigger(img, getExcerpt(item), item.label));
+      li.appendChild(createExcerptTrigger(img, getExcerpt(item), itemName(item.label)));
     }else{
       li.appendChild(img);
     }
@@ -428,7 +615,7 @@ async function saveSetupAsJpg(){
   const target = document.querySelector('#results');
 
   if(!target || typeof window.html2canvas !== 'function'){
-    alert('Image export is not available right now.');
+    alert(t('exportUnavailable'));
     return;
   }
 
@@ -439,19 +626,23 @@ async function saveSetupAsJpg(){
     // always use the desktop layout, also when saving on a phone
     windowWidth: 1100,
     // frame the exported picture like a rulebook page
-    onclone: doc=>doc.querySelector('#results').classList.add('exporting')
+    onclone: doc=>{
+      doc.querySelector('#results').classList.add('exporting');
+      // html2canvas ignores soft hyphens and would break words without a hyphen
+      doc.querySelectorAll('#results h3').forEach(h3=>{ h3.textContent = h3.textContent.replaceAll('\u00ad', ''); });
+    }
   });
 
   canvas.toBlob(blob=>{
     if(!blob){
-      alert('Could not create the JPG download.');
+      alert(t('exportFailed'));
       return;
     }
 
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'barrage-setup.jpg';
+    link.download = t('exportFilename');
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -587,9 +778,10 @@ function ensureImageModal(){
   modal.innerHTML = `
     <div class="image-modal-backdrop"></div>
     <div class="image-modal-content">
-      <button type="button" class="image-modal-close" aria-label="Close enlarged image">×</button>
+      <button type="button" class="image-modal-close" >×</button>
       <div class="image-modal-scroll" tabindex="0">
-        <img class="image-modal-image" alt="Enlarged nationboard" />
+        <div class="image-modal-intro"></div>
+        <img class="image-modal-image" alt="" />
         <div class="image-modal-notes"></div>
       </div>
     </div>
@@ -611,10 +803,18 @@ function openImageModal(src, alt, excerpt){
   const modal = ensureImageModal();
   // excerpts are shown at reading size and scroll, full pages are fitted to the screen
   modal.classList.toggle('is-excerpt', Boolean(excerpt));
+  modal.querySelector('.image-modal-close').setAttribute('aria-label', t('closeImage'));
+  modal.querySelector('.image-modal-intro').replaceChildren(...((excerpt && excerpt.intro) || []).map(([heading, text])=>{
+    const intro = document.createElement('p');
+    const strong = document.createElement('strong');
+    strong.textContent = heading;
+    intro.append(strong, text);
+    return intro;
+  }));
   modal.querySelector('.image-modal-notes').replaceChildren(...((excerpt && excerpt.notes) || []).map(([name, text])=>{
     const note = document.createElement('p');
     const strong = document.createElement('strong');
-    strong.textContent = `Effect if you copy ${name}: `;
+    strong.textContent = `${t('copyEffect')(name)} `;
     note.append(strong, text);
     return note;
   }));
@@ -653,31 +853,31 @@ function renderPacks(packs, officerPool){
     setImageWithFallback(nationImg, 'assets/images/officers/nations', getFlagFilename(p.nation), 'assets/images/officers/placeholder_nation.png');
 
     const nationName = document.createElement('h3');
-    nationName.textContent = p.nation;
+    nationName.textContent = itemName(p.nation);
 
     head.appendChild(nationImg);
     head.appendChild(nationName);
 
     const abilityLabel = document.createElement('span');
-    abilityLabel.textContent = 'Special ability';
-    const abilityTrigger = createExcerptTrigger(abilityLabel, nationRules[p.nation], `${p.nation} special ability`);
+    abilityLabel.textContent = t('specialAbility');
+    const abilityTrigger = createExcerptTrigger(abilityLabel, { ...nationRules[p.nation], intro: t('companyIntro') }, `${itemName(p.nation)}, ${t('specialAbility')}`);
     abilityTrigger.classList.add('pack-ability');
     head.appendChild(abilityTrigger);
 
     const nationboardImg = document.createElement('img');
     nationboardImg.className = 'pack-nationboard';
-    nationboardImg.alt = `${p.nation} nationboard`;
+    nationboardImg.alt = `${t('nationboard')} ${itemName(p.nation)}`;
     setImageWithFallback(nationboardImg, getNationboardDirectory(), getNationboardFilename(p.nation), 'assets/images/officers/placeholder_nation.png');
 
     const boardBtn = document.createElement('button');
     boardBtn.type = 'button';
     boardBtn.className = 'pack-board-btn';
-    boardBtn.setAttribute('aria-label', `Enlarge ${p.nation} nationboard`);
+    boardBtn.setAttribute('aria-label', `${nationboardImg.alt}: ${t('enlarge')}`);
     boardBtn.addEventListener('click', ()=>openImageModal(nationboardImg.src, nationboardImg.alt));
 
     const enlargeHint = document.createElement('span');
     enlargeHint.className = 'pack-enlarge-hint';
-    enlargeHint.textContent = 'Click to enlarge';
+    enlargeHint.textContent = t('enlarge');
 
     boardBtn.appendChild(nationboardImg);
     boardBtn.appendChild(enlargeHint);
@@ -685,16 +885,16 @@ function renderPacks(packs, officerPool){
     const officerImg = document.createElement('img');
     officerImg.alt = p.officer;
     setImageWithFallback(officerImg, 'assets/images/officers/officers', getOfficerFilename(p.officer), 'assets/images/officers/placeholder_officer.png');
-    const officerVisual = createExcerptTrigger(officerImg, getOfficerExcerpt(p.officer, officerPool), `${p.officer} Officer`);
+    const officerVisual = createExcerptTrigger(officerImg, getOfficerExcerpt(p.officer, officerPool), `${p.officer}, ${t('officer')}`);
 
     const startContractImg = document.createElement('img');
-    startContractImg.alt = p.startContract;
+    startContractImg.alt = itemName(p.startContract);
     setImageWithFallback(startContractImg, 'assets/images/officers/startcontract', getStartContractFilename(p.startContract), 'assets/images/officers/placeholder_officer.png');
 
     const tiles = document.createElement('div');
     tiles.className = 'pack-tiles';
-    tiles.appendChild(createPackTile('Officer', p.officer, officerVisual));
-    tiles.appendChild(createPackTile('Starting contract', '', startContractImg));
+    tiles.appendChild(createPackTile(t('officer'), p.officer, officerVisual));
+    tiles.appendChild(createPackTile(t('startingContract'), '', startContractImg));
 
     div.appendChild(head);
     div.appendChild(boardBtn);
@@ -728,20 +928,20 @@ function getOfficerExcerpt(officer, officerPool){
   }
 
   // only list officers that belong to the chosen game version
-  const notes = Object.entries(mahiriCopyNotes).filter(([name])=>officerPool.includes(name));
+  const notes = Object.entries(t('mahiriCopyNotes')).filter(([name])=>officerPool.includes(name));
   return { ...excerpt, notes };
 }
 
 function createExcerptTrigger(content, excerpt, title){
-  return createRulesTrigger(content, `${ruleExcerptDirectory}/${excerpt.file}`, `${title} Rules`, excerpt);
+  return createRulesTrigger(content, `${ruleExcerptDirectories[language]}/${excerpt.file}`, title, excerpt);
 }
 
 function createRulesTrigger(content, imagePath, title, excerpt){
   const trigger = document.createElement('button');
   trigger.type = 'button';
   trigger.className = 'rules-trigger';
-  trigger.setAttribute('aria-label', `Open rules: ${title}`);
-  trigger.title = 'Click to view rules';
+  trigger.setAttribute('aria-label', `${t('openRules')}: ${title}`);
+  trigger.title = t('viewRules');
   trigger.appendChild(content);
 
   const badge = document.createElement('span');
