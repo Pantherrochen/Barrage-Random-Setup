@@ -83,6 +83,18 @@ const officerRules = {
   'Wilhelm Adler': { file: 'officer-wilhelm-adler.webp' }
 };
 
+// Symbols on each external work: the required machineries and the immediate reward.
+// The texts are in externalWorkTexts, the pictures in assets/images/rules/symbols.
+const symbolDirectory = 'assets/images/rules/symbols';
+
+const externalWorkRules = {
+  'External Work 1': { cost: ['excavator-1'], reward: ['credits-3', 'contract'] },
+  'External Work 2': { cost: ['mixer-2'], reward: ['points-4', 'base'] },
+  'External Work 3': { cost: ['excavator-2'], reward: ['credits-4', 'technology'] },
+  'External Work 4': { cost: ['mixer-1', 'excavator-1'], reward: ['credits-2', 'powerhouse'] },
+  'External Work 5': { cost: ['mixer-1'], reward: ['credits-3', 'rotate-2'] }
+};
+
 // Interface texts. The German wording follows the German rulebooks
 // (Wasserkraft and Das Leeghwater-Projekt), rule texts are quoted from them.
 const texts = {
@@ -143,6 +155,24 @@ const texts = {
       'Simone Luciani': "If you are performing an action in the Contract Office, you'll be able to acquire new Contracts with a temporary Contract limit of 4. You'll be able to hold 4 Contracts in your personal supply until you fulfill one of them - after the fulfillment, your Contracts personal supply limit will get back to 3. If you are performing an action in the Turbine Station, you'll be able to fulfill multiple Contracts with that production action.",
       'Tommaso Battista': 'You can use one of your Engineer as if it was the Architect.'
     },
+    requiredMachineries: 'Required Machineries',
+    immediateReward: 'Immediate Reward',
+    // Leeghwater rulebook (External Works) and core game rulebook (Basic Symbols, Workshop)
+    externalWorkTexts: {
+      'excavator-1': 'Take 1 Excavator from your personal supply and put it in the general supply.',
+      'excavator-2': 'Take 2 Excavators from your personal supply and put them in the general supply.',
+      'mixer-1': 'Take 1 Concrete Mixer from your personal supply and put it in the general supply.',
+      'mixer-2': 'Take 2 Concrete Mixers from your personal supply and put them in the general supply.',
+      'credits-2': 'Gain 2 Credits. Take them from the general supply.',
+      'credits-3': 'Gain 3 Credits. Take them from the general supply.',
+      'credits-4': 'Gain 4 Credits. Take them from the general supply.',
+      'points-4': 'Score 4 Victory points. Move your VP marker accordingly.',
+      'contract': "Fulfill one face up Contract in your personal supply requiring 4 Energy Units (or less). You don't need to produce energy to get the reward.",
+      'technology': "Take one available Advanced Technology tile. You don't need to place Engineers or pay the Credits to take the tile.",
+      'powerhouse': "Build a Powerhouse. You don't need to place Engineers, to insert the Technology tile or the Machineries. However, if you decide to build the Powerhouse in a construction space with a red-bordered icon, you still have to pay 3 Credits.",
+      'base': "Build a Base in a building space in the Plains area. You don't need to place Engineers, to insert the Technology tile or the Machineries. However, if you decide to build the Base in a construction space with a red-bordered icon, you still have to pay 3 Credits.",
+      'rotate-2': 'Rotate your Construction Wheel by 2 segments. After each rotation of the wheel (each segment) you must immediately take back any Machineries or Technology tiles that are back in the open segment.'
+    },
     items: {}
   },
   de: {
@@ -200,6 +230,23 @@ const texts = {
       'Margot Fouché': 'Du kannst die Aktion eines von dir aktivierten privaten Gebäudeplättchens nutzen, indem du 1 deiner Arbeiter auf der Bank platzierst. Du erhältst dafür kein Geld.',
       'Simone Luciani': 'Wenn du mit deiner weiteren Aktion im Patentamt Verträge nimmst, darfst du nach der Aktion bis zu 4 Verträge behalten, so lange, bis du 1 davon erfüllst. Danach gilt für dich wieder das normale Limit von 3 Verträgen. Wenn du mit deiner weiteren Aktion in der Kraftwerkssteuerung Energie produzierst, darfst du mit dieser Energieproduktion mehrere Verträge erfüllen.',
       'Tommaso Battista': 'Du kannst einen der Arbeiter einsetzen, als wäre es der Architekt.'
+    },
+    requiredMachineries: 'Benötigte Maschinen',
+    immediateReward: 'Sofortige Erträge',
+    externalWorkTexts: {
+      'excavator-1': 'Legt 1 Bagger aus eurem persönlichen Vorrat in den allgemeinen Vorrat.',
+      'excavator-2': 'Legt 2 Bagger aus eurem persönlichen Vorrat in den allgemeinen Vorrat.',
+      'mixer-1': 'Legt 1 Betonmischer aus eurem persönlichen Vorrat in den allgemeinen Vorrat.',
+      'mixer-2': 'Legt 2 Betonmischer aus eurem persönlichen Vorrat in den allgemeinen Vorrat.',
+      'credits-2': 'Erhaltet 2 Hydro aus dem allgemeinen Vorrat.',
+      'credits-3': 'Erhaltet 3 Hydro aus dem allgemeinen Vorrat.',
+      'credits-4': 'Erhaltet 4 Hydro aus dem allgemeinen Vorrat.',
+      'points-4': 'Erhaltet 4 SP und bewegt euren Siegpunktmarker entsprechend.',
+      'contract': 'Erfüllt einen offen vor euch ausliegenden Vertrag, der 4 oder weniger Energie erfordert. Ihr müsst keine Energie produzieren, um die Erträge zu erhalten.',
+      'technology': 'Nehmt euch eines der auf dem Patentamtsplan ausliegenden fortgeschrittenen Technologieplättchen. Ihr müsst dafür keine Arbeiter platzieren oder Geld zahlen.',
+      'powerhouse': 'Baut ein Turbinenhaus. Ihr müsst dafür keine Arbeiter einsetzen, kein Technologieplättchen nutzen und keine Maschinen ausgeben. Wenn ihr allerdings das Turbinenhaus auf einem Baufeld mit rotem Rahmen einsetzt, müsst ihr dafür 3 Hydro zahlen.',
+      'base': 'Baut eine Grundmauer auf einem Bauplatz im Vorland. Ihr müsst dafür keine Arbeiter einsetzen, kein Technologieplättchen nutzen und keine Maschinen ausgeben. Wenn ihr allerdings die Grundmauer auf einem Baufeld mit rotem Rahmen einsetzt, müsst ihr dafür 3 Hydro zahlen.',
+      'rotate-2': 'Dreht eure Bauscheibe um 2 Segmente. Nehmt nach jeder Drehung alle Maschinen und Technologieplättchen aus dem oberen Segment in euren Vorrat zurück.'
     },
     // German names of the tiles and companies in data
     items: {
@@ -421,7 +468,7 @@ function renderSetup(setup){
   renderHeadstreamTiles('#headstreamList', setup.head);
   renderNationalContractTiles('#nationalContracts', setup.nContracts);
   renderPacks(setup.packs, setup.officerPool);
-  renderExpansionTiles('#externalWorksList', setup.externalWorks, 'assets/images/externalworks', 'assets/images/officers/placeholder_officer.png');
+  renderExpansionTiles('#externalWorksList', setup.externalWorks, 'assets/images/externalworks', 'assets/images/officers/placeholder_officer.png', item=>getExternalWorkExcerpt(item.label));
   renderExpansionTiles('#privateBuildingsList', setup.privateBuildings, 'assets/images/privatbuildings', 'assets/images/officers/placeholder_officer.png', item=>({ file: `building-${item.filename.replace('.jpg', '.webp')}` }));
   $('#leeghwaterExpansion').classList.toggle('hidden', !setup.expansionEnabled);
 }
@@ -782,6 +829,7 @@ function ensureImageModal(){
       <div class="image-modal-scroll" tabindex="0">
         <div class="image-modal-intro"></div>
         <img class="image-modal-image" alt="" />
+        <div class="image-modal-symbols"></div>
         <div class="image-modal-notes"></div>
       </div>
     </div>
@@ -818,12 +866,33 @@ function openImageModal(src, alt, excerpt){
     note.append(strong, text);
     return note;
   }));
+  modal.querySelector('.image-modal-symbols').replaceChildren(...((excerpt && excerpt.symbols) || []).flatMap(createSymbolSection));
   const image = modal.querySelector('.image-modal-image');
-  image.src = src;
+  // external works are explained with symbols and text only
+  image.classList.toggle('hidden', !src);
+  if(src){
+    image.src = src;
+  }
   image.alt = alt;
   modal.classList.remove('hidden');
   document.body.classList.add('modal-open');
   modal.querySelector('.image-modal-scroll').scrollTop = 0;
+}
+
+function createSymbolSection([title, symbols]){
+  const heading = document.createElement('h3');
+  heading.textContent = title;
+  const rows = symbols.map(symbol=>{
+    const row = document.createElement('p');
+    const icon = document.createElement('img');
+    icon.src = `${symbolDirectory}/${symbol}.webp`;
+    icon.alt = '';
+    const text = document.createElement('span');
+    text.textContent = t('externalWorkTexts')[symbol];
+    row.append(icon, text);
+    return row;
+  });
+  return [heading, ...rows];
 }
 
 function closeImageModal(){
@@ -932,8 +1001,14 @@ function getOfficerExcerpt(officer, officerPool){
   return { ...excerpt, notes };
 }
 
+function getExternalWorkExcerpt(label){
+  const { cost, reward } = externalWorkRules[label];
+  return { symbols: [[t('requiredMachineries'), cost], [t('immediateReward'), reward]] };
+}
+
 function createExcerptTrigger(content, excerpt, title){
-  return createRulesTrigger(content, `${ruleExcerptDirectories[language]}/${excerpt.file}`, title, excerpt);
+  const imagePath = excerpt.file ? `${ruleExcerptDirectories[language]}/${excerpt.file}` : '';
+  return createRulesTrigger(content, imagePath, title, excerpt);
 }
 
 function createRulesTrigger(content, imagePath, title, excerpt){
