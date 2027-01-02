@@ -189,6 +189,10 @@ footer small{font-size:15px}
 .image-modal-notes p{padding:10px 12px 0}
 .image-modal-intro p{padding:0 12px 10px}
 .image-modal-intro strong{display:block;font-size:22px}
+.image-modal-symbols{max-width:560px;font-size:20px;line-height:1.35}
+.image-modal-symbols h3{margin:0;padding:8px 44px 4px 12px;font-size:24px}
+.image-modal-symbols p{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center;margin:0;padding:8px 12px}
+.image-modal-symbols p img{width:100%;max-height:64px;object-fit:contain}
 .image-modal-close{
   position:absolute;top:-16px;right:-12px;width:44px;height:44px;padding:0;border-radius:50%;
   border:2px solid var(--gold);background:var(--metal);color:#f3dfb9;font:26px/1 Arial,sans-serif;
