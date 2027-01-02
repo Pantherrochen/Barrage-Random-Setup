@@ -141,9 +141,9 @@ const texts = {
     exportUnavailable: 'Image export is not available right now.',
     exportFailed: 'Could not create the JPG download.',
     exportFilename: 'barrage-setup.jpg',
-    credit: 'Barrage Helper, created by Pantherrochen. Private, non-commercial fan project without ads or income. Not an official product and not affiliated with the publishers.',
+    credit: 'Barrage Helper, created by Pantherrochen. Private, non-commercial fan project without ads or income. Not an official product and not affiliated with the publisher.',
     rightsNote: 'The rights to the game, names and images belong to Cranio Creations, Feuerland Spiele and the respective authors. No infringement of rights is intended. Rights holders can get in touch at',
-    rightsNoteEnd: ', and any content objected to will be removed promptly.',
+    rightsNoteEnd: ', and any content objected to will be removed promptly. The rule excerpts come from the Barrage rulebook.',
     // the English company passages already contain the introduction
     companyIntro: [],
     copyEffect: name=>`Effect if you copy ${name}:`,
@@ -220,9 +220,9 @@ const texts = {
     exportUnavailable: 'Das Bild kann gerade nicht gespeichert werden.',
     exportFailed: 'Die JPG-Datei konnte nicht erstellt werden.',
     exportFilename: 'wasserkraft-aufbau.jpg',
-    credit: 'Wasserkraft Helfer, erstellt von Pantherrochen. Privates, nicht kommerzielles Fanprojekt ohne Werbung und Einnahmen. Kein offizielles Produkt und keine Verbindung zu den Verlagen.',
+    credit: 'Wasserkraft Helfer, erstellt von Pantherrochen. Privates, nicht kommerzielles Fanprojekt ohne Werbung und Einnahmen. Kein offizielles Produkt und keine Verbindung zum Verlag.',
     rightsNote: 'Die Rechte an Spiel, Namen und Abbildungen liegen bei Cranio Creations, Feuerland Spiele und den jeweiligen Urhebern. Eine Verletzung von Rechten ist nicht beabsichtigt. Rechteinhaber können sich unter',
-    rightsNoteEnd: ' melden, beanstandete Inhalte werden umgehend entfernt.',
+    rightsNoteEnd: ' melden, beanstandete Inhalte werden umgehend entfernt. Die Regelausschnitte stammen aus der Wasserkraft-Anleitung.',
     companyIntro: [['Unternehmenspläne', 'Das Einkommen für den Bau gewisser Bauteile ist auf allen Unternehmensplänen unterschiedlich. Außerdem hat jedes Unternehmen eine einzigartige Spezialfähigkeit, die jedoch erst aktiviert wird, wenn ihr euer drittes Turbinenhaus gebaut habt. Sobald ihr euer zweites Turbinenhaus gebaut habt, erhaltet ihr einen permanenten Bonus von +1 bei jeder Energieproduktion. Sobald ihr euer viertes Turbinenhaus gebaut habt, erhaltet ihr einen zusätzlichen permanenten Bonus von +2 bei jeder Energieproduktion, insgesamt also +3.']],
     copyEffect: name=>`Wenn du ${name} kopierst:`,
     mahiriCopyNotes: {

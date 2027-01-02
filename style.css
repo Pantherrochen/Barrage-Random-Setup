@@ -170,8 +170,8 @@ body:not(.no-setup) .empty-note,.no-setup #results,.no-setup .rules-tooltip{disp
 .pack-tile:last-child img{width:112px}
 
 .rules-tooltip{margin:0 0 24px;padding:9px 16px;border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);background:var(--gold-pale)}
-footer{text-align:center;color:var(--muted);font-size:17px}
-footer small{font-size:15px}
+footer{max-width:60ch;margin:24px auto 0;padding:0;border:0;text-align:center;color:var(--muted);font:400 12px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:normal}
+footer p{max-width:none;margin:0 0 6px;font-size:inherit}
 footer a{color:inherit}
 
 /* Frame for the exported picture */
