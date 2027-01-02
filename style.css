@@ -173,6 +173,13 @@ body:not(.no-setup) .empty-note,.no-setup #results,.no-setup .rules-tooltip{disp
 footer{max-width:60ch;margin:24px auto 0;padding:0;border:0;text-align:center;color:var(--muted);font:400 12px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:normal}
 footer p{max-width:none;margin:0 0 6px;font-size:inherit}
 footer a{color:inherit}
+footer summary{display:inline-block;padding:8px 10px;border:1px solid currentColor;border-radius:6px;background:none;color:inherit;font:inherit;letter-spacing:normal;text-transform:none;list-style:none;cursor:pointer}
+footer summary::-webkit-details-marker{display:none}
+footer summary::before,footer summary::after{content:none}
+footer summary:hover{text-decoration:underline}
+footer summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+footer details{margin:0;padding:0;border:0;background:none;box-shadow:none}
+footer details[open] summary{margin:0 0 12px}
 
 /* Frame for the exported picture */
 #results.exporting{margin:0 -40px;padding:26px;border:16px solid var(--metal);background:var(--paper)}
