@@ -221,7 +221,7 @@ const texts = {
     exportUnavailable: 'Das Bild kann gerade nicht gespeichert werden.',
     exportFailed: 'Die JPG-Datei konnte nicht erstellt werden.',
     exportFilename: 'wasserkraft-aufbau.jpg',
-    noticeButton: 'Hinweise zu Ersteller und Rechtehinweisen',
+    noticeButton: 'Ersteller- und Rechtehinweise',
     credit: 'Wasserkraft Helfer, erstellt von Pantherrochen. Privates, nicht kommerzielles Fanprojekt ohne Werbung und Einnahmen. Kein offizielles Produkt und keine Verbindung zum Verlag.',
     rightsNote: 'Die Rechte an Spiel, Namen und Abbildungen liegen bei Cranio Creations, Feuerland Spiele und den jeweiligen Urhebern. Eine Verletzung von Rechten ist nicht beabsichtigt. Rechteinhaber können sich unter',
     rightsNoteEnd: ' melden, beanstandete Inhalte werden umgehend entfernt. Die Regelausschnitte stammen aus der Wasserkraft-Anleitung.',
