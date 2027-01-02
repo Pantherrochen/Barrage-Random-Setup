@@ -172,6 +172,7 @@ body:not(.no-setup) .empty-note,.no-setup #results,.no-setup .rules-tooltip{disp
 .rules-tooltip{margin:0 0 24px;padding:9px 16px;border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);background:var(--gold-pale)}
 footer{text-align:center;color:var(--muted);font-size:17px}
 footer small{font-size:15px}
+footer a{color:inherit}
 
 /* Frame for the exported picture */
 #results.exporting{margin:0 -40px;padding:26px;border:16px solid var(--metal);background:var(--paper)}
